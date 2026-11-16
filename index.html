@@ -3,430 +3,573 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中国农业大学 便捷查询 · 食堂 浴室 教室 班车 平面图</title>
-<meta name="description" content="中国农业大学东西校区的食堂营业时间、浴室开放时间、教室开放时间、校区间班车时刻与东西校区官方平面图，一处查完。">
+<title>中国农业大学 便捷查询 · 几点哪儿开着</title>
+<meta name="description" content="选一个日期和时间，直接看中国农业大学东西校区哪些食堂、浴室、教学楼开着；也可以查某个地方全天什么时候开放，以及东西校区间班车的下一班。">
 <meta name="theme-color" content="#F0F2E9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F6A43'/%3E%3Cpath d='M8 21h16M8 16h16M8 11h16' stroke='%23F0F2E9' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
     --ink:#171A10;
-    --ink-2:#4A4F3C;
+    --ink-2:#474C39;
     --ink-3:#5C6254;
+    --mute:#868C79;
     --paper:#F0F2E9;
     --card:#FCFDF6;
-    --rule:#D7DBC9;
-    --rule-soft:#E4E7D8;
+    --rule:#D5D9C6;
+    --rule-soft:#E5E8D9;
     --green:#0F6A43;
+    --green-soft:rgba(15,106,67,.10);
     --signal:#CE4A0E;
-    --col1:minmax(10rem, 15rem);
-    --gap:clamp(.7rem, 2vw, 1.5rem);
+    --col1:minmax(9.5rem,14rem);
+    --gap:clamp(.65rem,1.8vw,1.4rem);
+    --barH:54px;
     --sans:"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:clamp(14px, 1.55vw, 15.5px);
-    line-height:1.6;
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:clamp(14px,1.55vw,15.5px);line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
   ::selection{background:#CFE6D6}
   a{color:var(--green);text-decoration:none}
   a:hover{text-decoration:underline;text-underline-offset:.2em}
   [hidden]{display:none !important}
-  :focus-visible{outline:2.5px solid var(--green);outline-offset:3px;border-radius:4px}
+  :focus-visible{outline:2.5px solid var(--green);outline-offset:3px;border-radius:3px}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding-inline:clamp(15px,4vw,40px)}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:1rem;top:1rem;z-index:99;background:var(--card);padding:.6em 1em;border:1.5px solid var(--green)}
 
-  .wrap{
-    width:100%;
-    max-width:1180px;
-    margin:0 auto;
-    padding-inline:clamp(15px, 4vw, 40px);
-  }
-
-  /* ---------- 页头 ---------- */
-  .mast{padding-top:clamp(22px, 4vw, 44px);padding-bottom:clamp(14px, 2.4vw, 22px)}
-  .mast-top{
-    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-    font-family:var(--mono);
-    font-size:clamp(10.5px, 1.2vw, 12px);
-    letter-spacing:.06em;
-    color:var(--ink-2);
-  }
-  .mast-top .tag{display:inline-flex;align-items:center;gap:.5em}
-  .mast-top .tag i{width:7px;height:7px;background:var(--green);display:inline-block}
-  .clock{display:inline-flex;align-items:baseline;gap:.55em;white-space:nowrap}
-  .clock b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.12em;letter-spacing:.02em}
-  h1{
-    margin:clamp(.7rem,1.6vw,1.1rem) 0 0;
-    font-size:clamp(27px, 5vw, 44px);
-    line-height:1.12;
-    letter-spacing:-.01em;
-    font-weight:700;
-  }
-  h1 span{color:var(--green);display:block;margin-top:.06em}
-  .lede{
-    margin:.7em 0 0;
-    max-width:34em;
-    color:var(--ink-2);
-    font-size:clamp(13.5px, 1.7vw, 15.5px);
-  }
-  .addr{
-    margin:.9em 0 0;
-    display:flex;flex-wrap:wrap;gap:.4em 1.6em;
-    font-family:var(--mono);
-    font-size:clamp(11px, 1.25vw, 12.5px);
-    color:var(--ink-3);
-  }
-  .addr span::before{content:"";display:inline-block;width:.4em;height:.4em;border:1.4px solid var(--green);margin-right:.58em;vertical-align:.05em}
-
-  /* ---------- 工具栏 ---------- */
-  .toolbar{
-    position:sticky;top:0;z-index:20;
-    background:linear-gradient(var(--paper) 82%, rgba(240,242,233,.86));
-    padding-block:clamp(10px,1.6vw,14px) clamp(8px,1.4vw,12px);
+  /* ================= 顶栏：品牌 + 分区导航 ================= */
+  .bar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(240,242,233,.94);
+    -webkit-backdrop-filter:saturate(150%) blur(8px);
+    backdrop-filter:saturate(150%) blur(8px);
     border-bottom:1px solid var(--rule);
   }
-  .search{position:relative;display:flex;align-items:center}
-  .search input{
-    width:100%;
-    min-height:48px;
-    padding:.7em 5.4em .7em 2.9em;
-    border:1.5px solid var(--rule);
-    border-radius:2px;
-    background:var(--card);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:clamp(14px,1.7vw,15.5px);
-    appearance:none;
+  .bar-in{
+    display:flex;align-items:stretch;gap:clamp(.5rem,2vw,1.6rem);
+    height:var(--barH);
   }
-  .search input::placeholder{color:#8B907C}
+  .brand{
+    display:flex;align-items:center;gap:.5em;flex:0 0 auto;
+    color:var(--ink);font-weight:700;letter-spacing:.02em;font-size:14.5px;
+    white-space:nowrap;
+  }
+  .brand:hover{text-decoration:none;color:var(--green)}
+  .brand i{width:9px;height:9px;background:var(--green);display:block;flex:0 0 auto}
+  .brand span{display:block}
+  .nav{
+    display:flex;align-items:stretch;gap:0;flex:1 1 auto;min-width:0;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    position:relative;display:flex;align-items:center;gap:.42em;
+    padding:0 clamp(.55rem,1.5vw,.95rem);
+    color:var(--ink-2);font-size:14px;white-space:nowrap;
+    border-bottom:2px solid transparent;margin-bottom:-1px;
+    transition:color .14s,border-color .14s,background .14s;
+  }
+  .nav a:hover{color:var(--ink);background:rgba(255,255,255,.5);text-decoration:none}
+  .nav a b{
+    font-family:var(--mono);font-size:11px;font-weight:600;color:var(--mute);
+    font-variant-numeric:tabular-nums;
+    transition:color .14s;
+  }
+  .nav a[aria-current="true"]{
+    color:var(--green);border-bottom-color:var(--green);font-weight:600;
+  }
+  .nav a[aria-current="true"] b{color:var(--green)}
+  .nav a[data-zero="true"] b{color:var(--rule)}
+  .nav a[data-off="true"]{opacity:.38}
+  .nav a:focus-visible{outline-offset:-3px}
+  .barwhen{
+    flex:0 0 auto;display:flex;align-items:center;
+    margin-left:auto;padding:0 .1rem 0 .7rem;
+    border:0;border-left:1px solid var(--rule);background:none;cursor:pointer;
+    font-family:var(--mono);font-size:12px;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.01em;
+    transition:color .14s;
+  }
+  .barwhen:hover{color:var(--green)}
+  .barwhen::after{content:"↑";font-size:11px;margin-left:.35em;color:var(--mute);transform:translateY(-.1em)}
+
+  /* ================= 头部 ================= */
+  .head{padding-top:clamp(20px,3.4vw,34px)}
+  .head-top{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+    gap:.4rem 1rem;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+    letter-spacing:.05em;
+  }
+  .head-top .tag{display:inline-flex;align-items:center;gap:.5em}
+  .head-top .tag i{width:7px;height:7px;background:var(--green);display:inline-block}
+  .clock{display:inline-flex;align-items:baseline;gap:.5em;white-space:nowrap}
+  .clock b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:12.5px}
+  h1{
+    margin:.55rem 0 0;font-size:clamp(25px,4.4vw,38px);line-height:1.15;
+    letter-spacing:-.01em;font-weight:700;
+  }
+  h1 span{color:var(--green)}
+  .lede{margin:.55em 0 0;max-width:36em;color:var(--ink-2);font-size:clamp(13.5px,1.6vw,15px)}
+
+  /* ================= 查询台 ================= */
+  .console{
+    margin-top:clamp(14px,2.2vw,20px);
+    background:var(--card);border:1px solid var(--rule);border-radius:2px;
+    padding:clamp(12px,1.8vw,18px) clamp(12px,2.2vw,20px) clamp(10px,1.6vw,14px);
+  }
+  .c-row1{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .9rem;
+  }
+  .days{display:flex;flex-wrap:wrap;gap:.3rem}
+  .days button{
+    min-height:38px;padding:.25em .8em;
+    border:1.5px solid var(--rule);border-radius:2px;background:transparent;
+    color:var(--ink-2);font-family:var(--sans);font-size:clamp(13px,1.5vw,14px);
+    cursor:pointer;transition:background .12s,color .12s,border-color .12s;
+    white-space:nowrap;
+  }
+  .days button:hover{border-color:var(--green);color:var(--green)}
+  .days button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#F6F8EF;font-weight:600}
+
+  .tblock{display:flex;align-items:center;gap:.6rem;margin-left:auto}
+  .tslot{position:relative;display:inline-flex}
+  .tval{
+    border:none;border-bottom:2px solid var(--ink);border-radius:0;background:none;
+    color:var(--ink);font-family:var(--mono);font-weight:600;
+    font-size:clamp(25px,3.4vw,31px);font-variant-numeric:tabular-nums;
+    letter-spacing:.01em;line-height:1.1;padding:0 .08em .06em;cursor:pointer;
+  }
+  .tval:hover{border-bottom-color:var(--green);color:var(--green)}
+  .tslot:focus-within .tval{border-bottom-color:var(--green)}
+  .tslot input{
+    position:absolute;inset:0;width:100%;height:100%;opacity:0;
+    border:0;padding:0;margin:0;cursor:pointer;font-size:16px;
+  }
+  .nowbtn{
+    min-height:34px;padding:.1em .75em;border:1.5px solid var(--rule);border-radius:2px;
+    background:transparent;color:var(--ink-2);font-family:var(--sans);font-size:12.5px;
+    cursor:pointer;white-space:nowrap;
+  }
+  .nowbtn:hover{border-color:var(--green);color:var(--green)}
+  .nowbtn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+
+  /* 密度条 */
+  .daybar{
+    position:relative;margin-top:.7rem;height:56px;cursor:pointer;
+    border:1px solid var(--rule-soft);border-radius:2px;overflow:hidden;
+    background:linear-gradient(#F7F8EE,#FCFDF6);
+    touch-action:pan-y;
+  }
+  .daybar svg{display:block;width:100%;height:100%}
+  .daybar .mkline{
+    position:absolute;top:0;bottom:0;width:2px;background:var(--signal);
+    transform:translateX(-1px);pointer-events:none;
+  }
+  .daybar .mkline::before{
+    content:"";position:absolute;top:-1px;left:-3px;width:8px;height:8px;
+    background:var(--signal);border-radius:50%;
+  }
+  .daybar .mklabel{
+    position:absolute;top:4px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:10.5px;color:#fff;
+    background:var(--signal);padding:.05em .4em;border-radius:2px;
+    pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums;
+    transition:opacity .12s;
+  }
+  .daybar .hint{
+    position:absolute;left:6px;bottom:3px;font-family:var(--mono);
+    font-size:10px;color:var(--mute);pointer-events:none;
+  }
+  .barscale{
+    display:flex;justify-content:space-between;
+    margin-top:.1rem;font-family:var(--mono);font-size:10px;color:var(--mute);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .verdict{
+    margin:.85rem 0 0;font-size:clamp(14px,1.7vw,16px);line-height:1.5;color:var(--ink);
+  }
+  .verdict b{color:var(--green);font-weight:700;font-family:var(--mono);font-size:1.06em}
+  .verdict em{font-style:normal;color:var(--ink-3);font-size:.86em;font-family:var(--mono);letter-spacing:.02em}
+  .c-row2{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;
+    margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--rule-soft);
+  }
+  .c-row3{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:.5rem .8rem;width:100%;flex-wrap:wrap;
+  }
+  .search{position:relative;display:flex;align-items:center;flex:1 1 100%;min-width:0}
+  .search label{position:absolute;left:-9999px}
+  .search input{
+    width:100%;min-height:44px;padding:.55em 4.4em .55em 2.5em;
+    border:1.5px solid var(--rule);border-radius:2px;background:#fff;
+    color:var(--ink);font-family:var(--sans);font-size:13.5px;appearance:none;
+  }
+  .search input::placeholder{color:var(--mute)}
   .search input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(15,106,67,.12)}
   .search::before{
-    content:"";
-    position:absolute;left:1.05em;top:50%;transform:translateY(-50%);
-    width:13px;height:13px;border:1.7px solid var(--ink-2);border-radius:50%;
-    pointer-events:none;
+    content:"";position:absolute;left:.92em;top:50%;transform:translateY(-50%);
+    width:12px;height:12px;border:1.7px solid var(--ink-2);border-radius:50%;pointer-events:none;
   }
   .search::after{
-    content:"";
-    position:absolute;left:calc(1.05em + 11px);top:calc(50% + 4px);
-    width:6px;height:1.7px;background:var(--ink-2);transform:rotate(45deg);
-    pointer-events:none;
+    content:"";position:absolute;left:calc(.92em + 10px);top:calc(50% + 4px);
+    width:6px;height:1.7px;background:var(--ink-2);transform:rotate(45deg);pointer-events:none;
   }
   .hits{
-    position:absolute;right:.9em;top:50%;transform:translateY(-50%);
-    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap;
-    pointer-events:none;
+    position:absolute;right:.7em;top:50%;transform:translateY(-50%);
+    font-family:var(--mono);font-size:11px;color:var(--mute);white-space:nowrap;pointer-events:none;
   }
-  .filters{
-    display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;
-    margin-top:.65rem;
-    align-items:center;
+  .seg{display:flex;gap:.25rem;flex:0 0 auto}
+  .seg button{
+    min-height:44px;padding:.3em .75em;border:1.5px solid var(--rule);border-radius:2px;
+    background:transparent;color:var(--ink-2);font-family:var(--sans);
+    font-size:13.5px;cursor:pointer;white-space:nowrap;
+    transition:background .12s,color .12s,border-color .12s;
   }
-  .seg,.chips{display:flex;flex-wrap:wrap;gap:.4rem}
-  .seg button,.chips button{
-    min-height:44px;
-    padding:.35em .95em;
-    border:1.5px solid var(--rule);
-    border-radius:2px;
-    background:transparent;
-    color:var(--ink-2);
-    font-family:var(--sans);
-    font-size:clamp(13px,1.5vw,14px);
-    cursor:pointer;
-    transition:background .12s, color .12s, border-color .12s;
-  }
-  .seg button:hover,.chips button:hover{border-color:var(--green);color:var(--green)}
-  .seg button[aria-pressed="true"],.chips button[aria-pressed="true"]{
-    background:var(--green);border-color:var(--green);color:#F6F8EF;font-weight:600;
-  }
+  .seg button:hover{border-color:var(--green);color:var(--green)}
+  .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#F6F8EF;font-weight:600}
   .switch{
-    display:inline-flex;align-items:center;gap:.5em;
-    min-height:44px;cursor:pointer;
-    font-size:clamp(13px,1.5vw,14px);color:var(--ink-2);
-    user-select:none;
+    display:inline-flex;align-items:center;gap:.5em;min-height:44px;cursor:pointer;
+    font-size:13.5px;color:var(--ink-2);user-select:none;white-space:nowrap;
   }
   .switch input{position:absolute;opacity:0;width:1px;height:1px}
   .switch i{
-    width:34px;height:20px;border:1.5px solid var(--rule);background:var(--card);
-    border-radius:2px;position:relative;transition:background .14s,border-color .14s;
+    width:32px;height:19px;border:1.5px solid var(--rule);background:#fff;
+    border-radius:2px;position:relative;transition:background .14s,border-color .14s;flex:0 0 auto;
   }
   .switch i::after{
-    content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--rule);
-    border-radius:1px;transition:transform .16s, background .16s;
+    content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;background:var(--rule);
+    border-radius:1px;transition:transform .16s,background .16s;
   }
-  .switch input:checked + i{background:rgba(15,106,67,.14);border-color:var(--green)}
-  .switch input:checked + i::after{transform:translateX(14px);background:var(--green)}
+  .switch.is-on i{background:rgba(15,106,67,.12);border-color:var(--green)}
+  .switch.is-on i::after{transform:translateX(13px);background:var(--green)}
   .switch input:focus-visible + i{outline:2.5px solid var(--green);outline-offset:2px}
 
-  .legend{
-    display:flex;align-items:center;gap:.5em;
-    margin:.7rem 0 0;
-    font-family:var(--mono);font-size:11px;color:var(--ink-3);
+  .howto{
+    margin:.8rem 0 0;display:grid;gap:.15rem;
+    font-size:12.5px;color:var(--ink-3);line-height:1.6;
   }
-  .legend .k{width:20px;height:9px;background:var(--green);border-radius:1px;display:inline-block}
-  .legend .n{width:2px;height:13px;background:var(--signal);display:inline-block;margin-left:.9em}
+  .howto span::before{
+    content:"→";font-family:var(--mono);color:var(--green);margin-right:.5em;
+  }
 
-  /* ---------- 分区 ---------- */
-  main{padding-bottom:clamp(28px,5vw,56px)}
-  .grp{padding-top:clamp(28px,4.5vw,52px)}
-  .grp-head{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.2rem;
-    padding-bottom:.75rem;
-    border-bottom:2px solid var(--ink);
+  /* ================= 分区 ================= */
+  main{padding-bottom:clamp(24px,4vw,44px)}
+  .sec{padding-top:clamp(26px,3.6vw,42px);scroll-margin-top:calc(var(--barH) + 14px)}
+  .sec-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1rem;
+    padding-bottom:.6rem;border-bottom:2px solid var(--ink);
   }
-  .grp-head h2{
-    margin:0;
-    font-size:clamp(18px,2.5vw,22px);
-    font-weight:700;letter-spacing:.02em;
+  .sec-head h2{margin:0;font-size:clamp(17px,2.2vw,21px);font-weight:700;letter-spacing:.02em}
+  .sec-head h2 em{
+    font-style:normal;font-size:.68em;font-weight:400;color:var(--ink-3);
+    margin-left:.7em;letter-spacing:.02em;
   }
-  .grp-head h2 em{
-    font-style:normal;font-size:.66em;font-weight:400;
-    color:var(--ink-3);margin-left:.75em;letter-spacing:.02em;
-  }
-  .grp-meta{
-    margin-left:auto;
-    display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+  .sec-meta{
+    margin-left:auto;display:flex;align-items:baseline;gap:.35rem 1rem;flex-wrap:wrap;
     font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
   }
-  .grp-meta b{color:var(--green);font-weight:600}
-  .grp-meta a{font-size:11.5px}
-  .grp-note{
-    margin:.85rem 0 0;
-    max-width:62em;
-    font-size:clamp(12px,1.4vw,13px);
-    color:var(--ink-3);
-    line-height:1.65;
+  .sec-meta b{color:var(--green);font-weight:600;font-variant-numeric:tabular-nums}
+  .sec-meta a{font-size:11.5px}
+  .sec-note{
+    margin:.7rem 0 0;max-width:62em;font-size:clamp(12px,1.35vw,12.8px);
+    color:var(--ink-3);line-height:1.65;
   }
+  .sec-note b{color:var(--ink-2);font-weight:600}
 
   /* 时间尺 */
   .rg{display:grid;grid-template-columns:var(--col1) minmax(0,1fr);gap:var(--gap)}
-  .axis{padding:.55rem 0 .1rem;align-items:end}
-  .axis .scale{position:relative;height:15px}
+  .axis{padding:.5rem 0 0}
+  .axis .scale{position:relative;height:14px}
   .axis .scale span{
-    position:absolute;top:0;
-    font-family:var(--mono);font-size:10.5px;color:#8B907C;
+    position:absolute;top:0;font-family:var(--mono);font-size:10px;color:var(--mute);
     transform:translateX(-50%);
   }
   .axis .scale span:first-child{transform:none}
   .axis .scale span:last-child{transform:translateX(-100%)}
-  .axis .scale::after{
-    content:"";position:absolute;left:0;right:0;bottom:-.1rem;height:1px;background:var(--rule-soft);
-  }
+  .axis .scale::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:1px;background:var(--rule-soft)}
 
   .rows{list-style:none;margin:0;padding:0}
   .row{
     grid-template-areas:"who track" "who hours";
-    padding-block:clamp(.62rem,1.3vw,.85rem);
+    padding-block:clamp(.55rem,1.2vw,.8rem);
     border-bottom:1px solid var(--rule-soft);
   }
+  .row:hover{background:rgba(15,106,67,.035)}
   .row .who{grid-area:who;min-width:0}
   .row .track{grid-area:track;align-self:center}
-  .row .hours{grid-area:hours;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .7em}
-  .nm{display:block;font-weight:600;font-size:clamp(14px,1.6vw,15px);line-height:1.35}
-  .nm .pl{font-weight:400;color:var(--ink-3);font-size:.85em;margin-left:.5em;white-space:nowrap}
-  .nm .pl::before{content:"·";margin-right:.45em;color:var(--rule)}
+  .row .hours{grid-area:hours;display:flex;flex-wrap:wrap;align-items:baseline;gap:.18em .7em}
+  .nm{display:block;font-weight:600;font-size:clamp(14px,1.55vw,14.8px);line-height:1.35}
+  .nm .pl{font-weight:400;color:var(--ink-3);font-size:.86em;margin-left:.45em;white-space:nowrap}
+  .nm .pl::before{content:"·";margin-right:.4em;color:var(--rule)}
   .tel{
-    display:inline-block;margin-top:.15em;
-    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
-    letter-spacing:.03em;
+    display:inline-block;margin-top:.1em;font-family:var(--mono);font-size:11px;
+    color:var(--mute);letter-spacing:.03em;font-variant-numeric:tabular-nums;
   }
   .tel:hover{color:var(--green)}
 
   .track{
-    position:relative;height:18px;border-radius:2px;overflow:visible;
-    background-color:#E6E9D8;
+    position:relative;height:16px;border-radius:2px;
+    background-color:#E8EBDC;
     background-image:
-      repeating-linear-gradient(to right, rgba(23,26,16,.16) 0 1px, transparent 1px 100%),
-      repeating-linear-gradient(to right, rgba(23,26,16,.3) 0 1px, transparent 1px 100%);
+      repeating-linear-gradient(to right, rgba(23,26,16,.13) 0 1px, transparent 1px 100%),
+      repeating-linear-gradient(to right, rgba(23,26,16,.26) 0 1px, transparent 1px 100%);
     background-size:calc(100%/24) 100%, 25% 100%;
-    box-shadow:inset 0 0 0 1px rgba(23,26,16,.06);
+    box-shadow:inset 0 0 0 1px rgba(23,26,16,.05);
   }
-  .track .sg{
-    position:absolute;top:3px;bottom:3px;border-radius:1px;
-    background:var(--green);
-  }
-  .track .mk{
-    position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--signal);
-    opacity:.9;
-  }
-  .hrs{
-    font-family:var(--mono);font-size:clamp(11px,1.3vw,12.5px);
-    color:var(--ink-2);line-height:1.5;
-  }
+  .track .sg{position:absolute;top:3px;bottom:3px;border-radius:1px;background:var(--green)}
+  .track .mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--signal);opacity:.85}
+
+  .hrs{font-family:var(--mono);font-size:clamp(11px,1.25vw,12px);color:var(--ink-2);line-height:1.5}
+  .hrs .tg{font-family:var(--sans);font-size:11.5px;color:var(--ink-3)}
   .st{
-    display:inline-flex;align-items:center;gap:.4em;
-    padding:.06em .55em;border-radius:2px;
-    background:rgba(15,106,67,.10);
-    font-family:var(--sans);font-size:clamp(11.5px,1.35vw,12.5px);font-weight:600;
-    white-space:nowrap;
+    display:inline-flex;align-items:center;gap:.38em;
+    padding:.05em .5em;border-radius:2px;background:var(--green-soft);
+    font-family:var(--sans);font-size:clamp(11.5px,1.3vw,12.3px);font-weight:600;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
   }
-  .st::before{content:"";width:7px;height:7px;border-radius:50%;border:1.6px solid currentColor}
+  .st::before{content:"";width:6px;height:6px;border-radius:50%;border:1.6px solid currentColor;flex:0 0 auto}
   .st.open{color:#0B5C3A}
   .st.open::before{background:currentColor}
-  .st.closed{color:#5F6557;background:rgba(23,26,16,.055)}
+  .st.closed{color:#666C5B;background:rgba(23,26,16,.05)}
+  .row.is-off .nm,.row.is-off .hrs{color:var(--ink-3)}
+  .row.is-off{opacity:.62}
+  .row.is-off:hover{opacity:1}
 
   /* 班车 */
-  .daygroup{margin-top:clamp(.9rem,2vw,1.4rem)}
+  .daygroup{margin-top:clamp(.8rem,1.8vw,1.2rem)}
   .daygroup > h3{
-    margin:0 0 .1rem;
-    font-size:clamp(13.5px,1.6vw,14.5px);
-    font-weight:700;letter-spacing:.02em;
+    margin:0 0 .1rem;font-size:clamp(13px,1.5vw,14px);font-weight:700;letter-spacing:.02em;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em .6em;
   }
-  .daygroup > h3 span{
-    font-weight:400;font-family:var(--mono);font-size:.82em;color:var(--ink-3);margin-left:.6em;
+  .daygroup > h3 span{font-weight:400;font-family:var(--mono);font-size:.82em;color:var(--ink-3)}
+  .daygroup > h3 .here{
+    font-family:var(--sans);font-size:11px;font-weight:600;color:var(--green);
+    background:var(--green-soft);padding:.02em .45em;border-radius:2px;
   }
+  .daygroup.is-active > h3{color:var(--green)}
+  .daygroup.is-dim{opacity:.62}
   .busrow{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .9rem;
-    padding-block:.5rem;
-    border-bottom:1px solid var(--rule-soft);
+    display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;
+    padding-block:.34rem;border-bottom:1px solid var(--rule-soft);min-height:34px;
   }
-  .busrow .times{
-    display:flex;flex-wrap:wrap;gap:.3rem;
-    flex:1 1 12rem;min-width:0;max-width:34rem;
-  }
+  .busrow:hover{background:rgba(15,106,67,.03)}
+  .busrow .times{display:flex;flex-wrap:wrap;gap:.24rem;flex:1 1 auto;min-width:0}
   .busrow .times i{
-    font-style:normal;font-family:var(--mono);font-size:clamp(12px,1.35vw,12.5px);
-    color:var(--ink);background:var(--card);border:1px solid var(--rule);
-    padding:.08em .45em;border-radius:2px;font-variant-numeric:tabular-nums;
+    font-style:normal;font-family:var(--mono);font-size:clamp(11.5px,1.3vw,12.3px);
+    color:var(--ink);background:#fff;border:1px solid var(--rule);
+    padding:.06em .44em;border-radius:2px;font-variant-numeric:tabular-nums;line-height:1.45;
   }
+  .busrow .times i.past{color:#9AA08C;background:transparent;border-color:var(--rule-soft)}
+  .busrow .times i.next{border-color:var(--green);color:var(--green);font-weight:700;box-shadow:0 0 0 2px rgba(15,106,67,.13)}
   .busrow .dir{
-    font-size:clamp(12px,1.4vw,13px);color:var(--ink-2);
-    min-width:7.2em;
+    font-size:clamp(11.8px,1.3vw,12.5px);color:var(--ink-2);
+    margin-left:auto;min-width:7.2em;text-align:right;
   }
-  .busrow .n{
-    font-family:var(--mono);font-size:clamp(11.5px,1.3vw,12px);color:var(--ink-3);
-    min-width:3.2em;text-align:right;
-  }
+  .busrow .n{font-family:var(--mono);font-size:11.2px;color:var(--mute);min-width:2.8em;text-align:right}
   .busrow.off .dir{color:var(--ink-3)}
-  .busrow .offnote{font-style:normal;font-size:clamp(12px,1.4vw,13px);color:var(--ink-3)}
+  .busrow .offnote{font-style:normal;font-size:12.5px;color:var(--ink-3)}
 
   /* 地图 */
-  .maptabs{display:flex;gap:.4rem;margin-top:1rem}
+  .maptabs{display:flex;gap:.35rem;margin-top:.9rem}
   .maptabs button{
-    min-height:44px;padding:.3em 1.1em;border:1.5px solid var(--rule);border-radius:2px;
-    background:transparent;color:var(--ink-2);font-family:var(--sans);
-    font-size:clamp(13px,1.5vw,14px);cursor:pointer;
+    min-height:44px;padding:.3em 1.05em;border:1.5px solid var(--rule);border-radius:2px;
+    background:transparent;color:var(--ink-2);font-family:var(--sans);font-size:13.5px;cursor:pointer;
   }
   .maptabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
   .mapbox{
-    margin-top:.9rem;
-    background:var(--card);border:1px solid var(--rule);border-radius:2px;
-    padding:clamp(8px,1.4vw,14px);
+    margin-top:.8rem;background:var(--card);border:1px solid var(--rule);border-radius:2px;
+    padding:clamp(7px,1.2vw,12px);
   }
   .mapbox a{display:block}
-  .mapbox img{
-    display:block;width:auto;height:auto;max-width:100%;
-    max-height:min(76vh, 900px);margin:0 auto;
-  }
+  .mapbox img{display:block;width:auto;height:auto;max-width:100%;max-height:min(74vh,860px);margin:0 auto}
   .mapfoot{
-    display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;
-    margin:.7rem 0 0;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+    display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;justify-content:space-between;
+    margin:.6rem 0 0;font-family:var(--mono);font-size:11px;color:var(--mute);
   }
 
   /* 空状态 */
   .empty{
-    margin-top:2.5rem;padding:2.2rem 1.4rem;text-align:center;
+    margin-top:2.4rem;padding:2rem 1.3rem;text-align:center;
     border:1px dashed var(--rule);border-radius:2px;background:var(--card);
   }
-  .empty p{margin:0 0 1rem;color:var(--ink-2)}
+  .empty p{margin:0 0 .9rem;color:var(--ink-2);font-size:14px}
   .empty button{
-    min-height:44px;padding:.5em 1.4em;border:1.5px solid var(--green);border-radius:2px;
-    background:var(--green);color:var(--paper);font-family:var(--sans);font-size:14px;
+    min-height:44px;padding:.45em 1.3em;border:1.5px solid var(--green);border-radius:2px;
+    background:var(--green);color:var(--paper);font-family:var(--sans);font-size:13.5px;
     font-weight:600;cursor:pointer;
   }
 
   /* 页脚 */
   footer{
     border-top:1px solid var(--rule);
-    padding:clamp(18px,3vw,28px) 0 clamp(24px,4vw,40px);
+    padding:clamp(16px,2.6vw,24px) 0 clamp(22px,3.6vw,36px);
   }
-  footer p{margin:0 0 .55em;max-width:60em;font-size:clamp(12px,1.4vw,13px);color:var(--ink-2);line-height:1.7}
+  footer p{margin:0 0 .5em;max-width:62em;font-size:clamp(11.8px,1.3vw,12.6px);color:var(--ink-2);line-height:1.7}
   footer .colophon{
-    display:flex;flex-wrap:wrap;gap:.2em .8em;
-    margin-top:1.1em;margin-bottom:0;
-    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+    display:flex;flex-wrap:wrap;gap:.2em .8em;margin-top:1em;margin-bottom:0;
+    font-family:var(--mono);font-size:11px;color:var(--mute);
   }
-  .sig{
-    font-family:var(--mono);
-    font-size:.82em;
-    color:#5E6456;
-    letter-spacing:.02em;
-  }
+  .sig{font-family:var(--mono);font-size:.82em;color:#606652;letter-spacing:.02em}
 
-  /* ---------- 窄屏 ---------- */
-  @media (max-width: 700px){
+  /* ================= 窄屏 ================= */
+  @media (max-width:760px){
     :root{--col1:1fr}
-    .rg{grid-template-columns:1fr;gap:.35rem}
-    .row{grid-template-areas:"who" "track" "hours";gap:.4rem}
+    .rg{grid-template-columns:1fr;gap:.3rem}
+    .row{grid-template-areas:"who" "track" "hours";gap:.35rem}
     .axis{display:none}
-    .grp-meta{margin-left:0;width:100%}
-    .clock b{font-size:1.05em}
-    .search input{padding-right:4.6em}
-    .hits{font-size:11px}
+    .sec-meta{margin-left:0;width:100%}
+    .tblock{margin-left:0}
+    .verdict{font-size:13.5px}
   }
-  @media (max-width: 560px){
-    .mast-top{flex-wrap:wrap;gap:.3rem .8em}
-    .seg button,.chips button{padding:.3em .68em;font-size:13px}
-    .seg,.chips{gap:.35rem}
+  @media (max-width:600px){
+    .bar-in{gap:.5rem}
+    .brand span{display:none}
+    .brand{padding-right:.1rem}
+    .nav a{font-size:13.5px;padding:0 .58rem}
+    .nav a b{font-size:10.5px}
+    .head-top{font-size:11px}
+    .search{flex:1 1 100%}
+    .seg,.switch{flex:1 1 auto}
     .busrow .dir{min-width:0}
     .busrow .n{min-width:0;margin-left:auto}
-    .mapbox img{max-height:64vh}
+    .mapbox img{max-height:62vh}
+    .daybar{height:48px}
   }
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
     *{transition:none !important;animation:none !important}
   }
 </style>
 </head>
-<body>
+<body id="top">
 
-<header class="mast wrap">
-  <div class="mast-top">
-    <span class="tag"><i></i>CAU 校园速查</span>
-    <span class="clock"><b id="clock">--:--</b><span id="today">—</span></span>
+<a class="skip" href="#main">跳到内容</a>
+
+<header class="bar">
+  <div class="bar-in wrap">
+    <a class="brand" href="#top" aria-label="回到顶部"><i></i><span>农大速查</span></a>
+    <nav class="nav" id="nav" aria-label="分区导航">
+      <a href="#g-food" data-sec="food">餐饮<b data-count="food">·</b></a>
+      <a href="#g-bath" data-sec="bath">洗浴<b data-count="bath">·</b></a>
+      <a href="#g-class" data-sec="class">教室<b data-count="class">·</b></a>
+      <a href="#g-bus" data-sec="bus">班车</a>
+      <a href="#g-map" data-sec="map">地图</a>
+    </nav>
+    <button type="button" class="barwhen" id="barWhen" title="回到查询条件">
+      <span id="barWhenText">今天 18:00</span>
+    </button>
   </div>
-  <h1>中国农业大学<span>便捷查询</span></h1>
-  <p class="lede">食堂营业、浴室与教室开放、东西校区间班车、两个校区的官方平面图 —— 一页查完，顺带看清此刻哪些地方正开着。</p>
-  <p class="addr">
-    <span>东校区 海淀区清华东路 17 号</span>
-    <span>西校区 海淀区圆明园西路 2 号</span>
-  </p>
 </header>
 
-<div class="toolbar">
-  <div class="wrap">
-    <div class="search">
-      <label for="q" style="position:absolute;left:-9999px">搜索</label>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="搜食堂、浴室、教学楼、电话…">
-      <span class="hits" id="hits"></span>
+<main id="main">
+  <div class="head wrap">
+    <div class="head-top">
+      <span class="tag"><i></i>CAU 校园速查</span>
+      <span class="clock"><b id="clock">--:--</b><span id="today">—</span></span>
     </div>
-    <div class="filters">
-      <div class="seg" role="group" aria-label="按校区筛选">
-        <button type="button" data-campus="all" aria-pressed="true">全部校区</button>
-        <button type="button" data-campus="east" aria-pressed="false">东校区</button>
-        <button type="button" data-campus="west" aria-pressed="false">西校区</button>
-      </div>
-      <div class="chips" role="group" aria-label="按类别筛选" id="chips"></div>
-      <label class="switch"><input type="checkbox" id="onlyOpen"><i></i>只看此刻开放</label>
-    </div>
-    <div class="legend"><span class="k"></span>开放时段<span class="n"></span>现在</div>
+    <h1>明天的这个时候，<span>哪儿还开着？</span></h1>
+    <p class="lede">挑一个日期和时间，直接看食堂、浴室、教学楼哪些在开；反过来查某个地方，就看它全天什么时候开。班车按所选日期给出下一班。</p>
   </div>
-</div>
 
-<main class="wrap" id="main">
-  <div class="empty" id="empty" hidden>
-    <p id="emptyText">没有匹配的地点。换个关键词，或者取消「只看此刻开放」。</p>
-    <button type="button" id="reset">清除全部筛选</button>
+  <section class="console wrap" aria-label="查询条件">
+    <div class="c-row1">
+      <div class="days" role="group" aria-label="选择日期">
+        <button type="button" data-day="0" aria-pressed="true">今天</button>
+        <button type="button" data-day="1" aria-pressed="false">明天</button>
+        <button type="button" data-day="2" aria-pressed="false">后天</button>
+      </div>
+      <div class="tblock">
+        <div class="tslot" id="tslot">
+          <button type="button" class="tval" id="tVal" aria-hidden="true" tabindex="-1">08:00</button>
+          <input id="tInput" type="time" step="300" value="08:00" aria-label="查询时间（点击选择）">
+        </div>
+        <button type="button" class="nowbtn" id="nowBtn" aria-pressed="true">回到现在</button>
+      </div>
+    </div>
+
+    <div class="daybar" id="daybar" role="slider" tabindex="0"
+         aria-label="一天中什么时候开门最多，拖动或点击可改查询时间"
+         aria-valuemin="0" aria-valuemax="1439" aria-valuenow="480">
+      <svg id="density" viewBox="0 0 720 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="mkline" id="mkLine"></div>
+      <div class="mklabel" id="mkLabel">08:00</div>
+    </div>
+    <div class="barscale" aria-hidden="true">
+      <span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span>
+    </div>
+
+    <p class="verdict" id="verdict"></p>
+
+    <div class="c-row2">
+      <div class="search">
+        <label for="q">按地点搜索</label>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="查某地：食堂 / 浴室 / 二教 / 6273…">
+        <span class="hits" id="hits"></span>
+      </div>
+      <div class="c-row3">
+        <div class="seg" role="group" aria-label="按校区筛选">
+          <button type="button" data-campus="all" aria-pressed="true">两校区</button>
+          <button type="button" data-campus="east" aria-pressed="false">东区</button>
+          <button type="button" data-campus="west" aria-pressed="false">西区</button>
+        </div>
+        <label class="switch"><input type="checkbox" id="onlyOpen"><i></i>只看开放</label>
+      </div>
+    </div>
+
+    <p class="howto">
+      <span>查「某时哪里开」：调上面的日期和时间，各分区标题里的 N / M 就是当时开着的数量。</span>
+      <span>查「某地何时开」：在搜索框输名字，或直接往下翻，每条都写着全天时段与所选时间下的状态。</span>
+    </p>
+  </section>
+
+  <div id="lists"></div>
+
+  <section class="sec wrap" id="g-map" data-sec="map">
+    <div class="sec-head">
+      <h2>地图<em>东区 / 西区 · 基建处现状图</em></h2>
+      <div class="sec-meta"><span>东校区 清华东路 17 号 · 西校区 圆明园西路 2 号</span></div>
+    </div>
+    <p class="sec-note">两张图出自学校基建处的「东校区现状图」「西校区现状图」。图上建筑名较细，手机上可点开原图放大看。</p>
+    <div class="maptabs" role="group" aria-label="选择校区地图">
+      <button type="button" data-map="east" aria-pressed="true">东校区</button>
+      <button type="button" data-map="west" aria-pressed="false">西校区</button>
+    </div>
+    <div class="mapbox" data-mapbox="east">
+      <a href="./assets/map-east.jpg" target="_blank" rel="noopener" aria-label="打开东校区平面图原图">
+        <img src="./assets/map-east.jpg" alt="中国农业大学东校区平面图（基建处现状图）" width="1536" height="2136" loading="lazy" decoding="async">
+      </a>
+      <div class="mapfoot">
+        <span>海淀区清华东路 17 号</span>
+        <span><a href="https://jjc.cau.edu.cn/art/2018/8/21/art_31398_581333.html" target="_blank" rel="noopener">基建处原图 ↗</a> · 点图看大图</span>
+      </div>
+    </div>
+    <div class="mapbox" data-mapbox="west" hidden>
+      <a href="./assets/map-west.jpg" target="_blank" rel="noopener" aria-label="打开西校区平面图原图">
+        <img src="./assets/map-west.jpg" alt="中国农业大学西校区平面图（基建处现状图）" width="2000" height="1532" loading="lazy" decoding="async">
+      </a>
+      <div class="mapfoot">
+        <span>海淀区圆明园西路 2 号</span>
+        <span><a href="https://jjc.cau.edu.cn/art/2018/8/21/art_31398_581334.html" target="_blank" rel="noopener">基建处原图 ↗</a> · 点图看大图</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="empty wrap" id="empty" hidden>
+    <p id="emptyText">没有匹配的地点。</p>
+    <button type="button" id="reset">清除全部条件</button>
   </div>
 </main>
 
 <footer class="wrap">
   <p>数据取自中国农业大学后勤与基建处的公开通知：餐饮服务信息 2026.4.7、浴室与教室开放时间 2026.8.27、班车运行时刻表 2026.8.29。页面只做整理排版，不联网抓取，实际时间与班次以现场公告、站牌和后勤通知为准。</p>
-  <p>监督与咨询：饮食服务监督 62732964 / 62737730 · 东区浴室 62737894 · 西区浴室 62732385 · 东区班车 62738202。洗浴预约请在微信小程序「农大e卡」→ 个人中心 → 用水服务 操作。</p>
+  <p>食堂、浴室、教学楼每天时段相同，选日期只影响班车（工作日 / 双休日 / 法定节假日）；调休与临时调整以学校通知为准。监督与咨询：饮食服务 62732964 / 62737730 · 东区浴室 62737894 · 西区浴室 62732385 · 东区班车 62738202。洗浴预约在微信小程序「农大e卡」→ 个人中心 → 用水服务。</p>
   <p class="colophon"><span>整理 · 2026.11 · 仅供校内同学参考</span><span class="sig">© 2026 swt · AI 辅助生成</span></p>
 </footer>
 
@@ -435,10 +578,9 @@
   "use strict";
 
   var DAYS = ["周日","周一","周二","周三","周四","周五","周六"];
-  var DAY_FULL = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
 
-  /* ---------- 数据：照 2026 年四份后勤通知逐行录入 ---------- */
-  var GROUPS = [
+  /* ================= 数据：照 2026 年四份后勤通知逐行录入 ================= */
+  var DATA = [
     {
       id:"food", label:"餐饮", en:"各食堂营业时间",
       date:"2026.4.7", src:"./assets/src-food.jpg", srcLabel:"后勤原表",
@@ -514,7 +656,7 @@
     {
       id:"bus", label:"班车", en:"东西校区往返",
       date:"2026.8.29", src:"./assets/src-bus.png", srcLabel:"后勤原表", type:"bus",
-      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向。「下一班」按官方时刻表推算，只统计标注了方向的班次，节假日、调休与临时调整以实际发车为准。",
+      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向。「下一班」按所选日期的官方时刻表推算，原表未标方向的班次照常计入、只是不显示方向；节假日、调休与临时调整以实际发车为准。",
       days:[
         {key:"weekday", name:"工作日", sub:"周一至周五", rows:[
           {times:["7:10"], dir:"东区 → 西区", n:1},
@@ -539,48 +681,33 @@
           {times:[], dir:"停运", n:0}
         ]}
       ]
-    },
-    {
-      id:"map", label:"地图", en:"东区 / 西区",
-      date:"基建处", src:"", srcLabel:"", type:"map",
-      note:"两张图出自学校基建处的「东校区现状图」「西校区现状图」。图上建筑名较细，手机上可点开原图放大看。",
-      maps:[
-        {campus:"east", name:"东校区", file:"./assets/map-east.jpg", ratio:"1536 / 2136",
-         addr:"海淀区清华东路 17 号",
-         source:"https://jjc.cau.edu.cn/art/2018/8/21/art_31398_581333.html"},
-        {campus:"west", name:"西校区", file:"./assets/map-west.jpg", ratio:"2000 / 1532",
-         addr:"海淀区圆明园西路 2 号",
-         source:"https://jjc.cau.edu.cn/art/2018/8/21/art_31398_581334.html"}
-      ]
     }
   ];
 
-  /* ---------- 工具 ---------- */
+  /* ================= 工具 ================= */
   function toMin(t){ var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
-  function fmtNum(m){
+  function fmt(m){
     m = Math.round(m);
     if(m >= 1440) return "24:00";
     var h = Math.floor(m / 60), mm = m % 60;
     return h + ":" + (mm < 10 ? "0" + mm : mm);
   }
-  function nowMin(){
-    var d = new Date();
-    return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
-  }
+  function nowMin(){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   function esc(s){
     return String(s).replace(/[&<>"]/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
     });
   }
-  function telHref(p){ return p.indexOf("627") === 0 || p.indexOf("628") === 0 || p.indexOf("514") === 0 ? "tel:010" + p : "tel:" + p; }
+  function telHref(p){
+    return (p.indexOf("627") === 0 || p.indexOf("628") === 0 || p.indexOf("514") === 0) ? "tel:010" + p : "tel:" + p;
+  }
 
-  /* 把每条的时段预处理成分钟区间 */
-  GROUPS.forEach(function(g){
+  DATA.forEach(function(g){
     if(g.type) return;
     g.items.forEach(function(it, i){
       it.id = g.id + "-" + i;
       it.campusLabel = it.campus === "east" ? "东校区" : "西校区";
-      it.iv = it.segs.map(function(s){ return [toMin(s[1]), toMin(s[2]), s[0]]; });
+      it.iv = it.segs.map(function(s){ return [toMin(s[1]), toMin(s[2])]; });
     });
   });
 
@@ -591,288 +718,522 @@
     }).join(" · ");
   }
 
-  function statusOf(it){
-    var n = nowMin(), iv = it.iv, cur = null, next = null, i;
-    for(i = 0; i < iv.length; i++){
-      if(n >= iv[i][0] && n < iv[i][1]) cur = iv[i];
+  /* 某条在指定分钟的状态 */
+  function statusOf(it, m){
+    var i, cur = null, next = null;
+    for(i = 0; i < it.iv.length; i++){
+      if(m >= it.iv[i][0] && m < it.iv[i][1]) cur = it.iv[i];
     }
     if(cur){
-      if(cur[0] === 0 && cur[1] >= 1440) return {open:true, text:"24 小时开放"};
-      return {open:true, text:"开放中 · 至 " + fmtNum(cur[1])};
+      if(cur[1] >= 1440) return {open:true, text:"24 小时"};
+      return {open:true, text:"开放 · 至 " + fmt(cur[1])};
     }
-    for(i = 0; i < iv.length; i++){
-      if(iv[i][0] > n && (!next || iv[i][0] < next[0])) next = iv[i];
+    for(i = 0; i < it.iv.length; i++){
+      if(it.iv[i][0] > m && (!next || it.iv[i][0] < next[0])) next = it.iv[i];
     }
-    if(next) return {open:false, text:"已关闭 · " + fmtNum(next[0]) + " 开"};
-    return {open:false, text:"今日已结束"};
+    if(next) return {open:false, text:"关闭 · " + fmt(next[0]) + " 开"};
+    return {open:false, text:"已结束"};
   }
 
-  /* ---------- 渲染 ---------- */
-  var chipsEl = document.getElementById("chips");
-  chipsEl.innerHTML = [{id:"all", label:"全部类别"}].concat(GROUPS).map(function(g){
-    return '<button type="button" data-cat="' + g.id + '" aria-pressed="' + (g.id === "all" ? "true" : "false") + '">' + g.label + "</button>";
-  }).join("");
+  /* ================= 状态 ================= */
+  var state = { day: 0, min: nowMin(), followNow: true, campus: "all", q: "", onlyOpen: false };
 
-  var mainEl = document.getElementById("main");
-  var html = "";
+  function dateOf(offset){
+    var d = new Date();
+    d.setDate(d.getDate() + offset);
+    return d;
+  }
+  function busKeyOf(offset){
+    var dow = dateOf(offset).getDay();
+    return (dow === 0 || dow === 6) ? "weekend" : "weekday";
+  }
 
-  GROUPS.forEach(function(g){
-    html += '<section class="grp" id="g-' + g.id + '" data-cat="' + g.id + '">';
-    html += '<div class="grp-head"><h2>' + g.label + "<em>" + g.en + "</em></h2>";
-    html += '<div class="grp-meta">';
-    if(g.type !== "map") html += '<span data-open-count="' + g.id + '"></span>';
-    if(g.type === "bus") html += '<span data-next></span>';
-    if(g.src) html += '<a href="' + g.src + '" target="_blank" rel="noopener">' + g.srcLabel + " " + g.date + " ↗</a>";
-    else html += "<span>" + g.date + "</span>";
-    html += "</div></div>";
+  /* ================= 分区骨架 ================= */
+  var listsEl = document.getElementById("lists");
+  var skeleton = "";
+  DATA.forEach(function(g){
+    skeleton += '<section class="sec wrap" id="g-' + g.id + '" data-sec="' + g.id + '">';
+    skeleton += '<div class="sec-head"><h2>' + g.label + "<em>" + g.en + "</em></h2>";
+    skeleton += '<div class="sec-meta">';
+    if(g.type !== "bus") skeleton += '<span data-open-count="' + g.id + '"></span>';
+    else skeleton += '<span data-bus-meta></span>';
+    if(g.src) skeleton += '<a href="' + g.src + '" target="_blank" rel="noopener">' + g.srcLabel + " " + g.date + " ↗</a>";
+    else skeleton += "<span>" + g.date + "</span>";
+    skeleton += "</div></div>";
+    if(g.type === "bus") skeleton += '<div data-bus-body></div>';
+    else skeleton += '<div data-axis></div><ul class="rows" data-rows="' + g.id + '"></ul>';
+    if(g.note) skeleton += '<p class="sec-note">' + g.note + "</p>";
+    skeleton += "</section>";
+  });
+  listsEl.innerHTML = skeleton;
 
-    if(g.type === "bus"){
+  /* ================= 渲染：时间尺分区 ================= */
+  var SECTION = {};
+  DATA.forEach(function(g){ SECTION[g.id] = g; });
+
+  function matchQ(it, g, q){
+    if(!q) return true;
+    var hay = (g.label + g.en + it.name + (it.place || "") + it.phone + it.campusLabel + (it.tag || "")).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function renderList(g){
+    var ul = document.querySelector('[data-rows="' + g.id + '"]');
+    var q = state.q.trim().toLowerCase();
+    var html = "", shown = 0, open = 0;
+
+    g.items.forEach(function(it){
+      if(state.campus !== "all" && it.campus !== state.campus) return;
+      if(!matchQ(it, g, q)) return;
+      var s = statusOf(it, state.min);
+      if(s.open) open++;
+      if(state.onlyOpen && !s.open) return;
+      shown++;
+
+      var segs = it.iv.map(function(iv){
+        return '<span class="sg" style="left:' + (iv[0] / 1440 * 100).toFixed(3) + "%;width:" +
+          ((iv[1] - iv[0]) / 1440 * 100).toFixed(3) + '%"></span>';
+      }).join("");
+
+      html += '<li class="row rg' + (s.open ? "" : " is-off") + '" data-campus="' + it.campus + '">';
+      html += '<div class="who"><span class="nm">' + esc(it.name) +
+              (it.place ? '<span class="pl">' + esc(it.place) + "</span>" : "") + "</span>";
+      html += '<a class="tel" href="' + telHref(it.phone) + '">' + it.phone + "</a></div>";
+      html += '<div class="track">' + segs + '<span class="mk" style="left:' + (state.min / 1440 * 100).toFixed(3) + '%"></span></div>';
+      html += '<div class="hours"><span class="st ' + (s.open ? "open" : "closed") + '">' + s.text + "</span>";
+      html += '<span class="hrs">' + hoursText(it) + (it.tag ? ' <span class="tg">· ' + it.tag + "</span>" : "") + "</span></div>";
+      html += "</li>";
+    });
+
+    ul.innerHTML = html;
+
+    var cnt = document.querySelector('[data-open-count="' + g.id + '"]');
+    if(cnt){
+      cnt.innerHTML = "<b>" + open + "</b> / " + shown + " 处开放";
+    }
+    return {shown:shown, open:open};
+  }
+
+  /* ================= 渲染：班车 ================= */
+  function renderBus(){
+    var g = SECTION.bus;
+    var body = document.querySelector("[data-bus-body]");
+    var activeKey = busKeyOf(state.day);
+    var q = state.q.trim().toLowerCase();
+    var html = "", next = null, activeDay = null;
+
+    g.days.forEach(function(d){
+      if(d.key === activeKey) activeDay = d;
+    });
+
+    if(activeDay){
+      activeDay.rows.forEach(function(r){
+        r.times.forEach(function(t){
+          var m = toMin(t);
+          if(m > state.min && (!next || m < next.m)) next = {m:m, dir:r.dir, n:r.n};
+        });
+      });
+    }
+
+    var qOK = !q || ("班车" + g.en + "东西校区 时刻表 发车 next").indexOf(q) !== -1;
+
+    if(qOK){
       g.days.forEach(function(d){
-        html += '<div class="daygroup"><h3>' + d.name + (d.sub ? "<span>" + d.sub + "</span>" : "") + "</h3>";
+        var isActive = d.key === activeKey;
+        var rowsHtml = "";
         d.rows.forEach(function(r){
           var off = r.times.length === 0;
-          html += '<div class="busrow' + (off ? " off" : "") + '">';
-          html += '<div class="times">' + (off ? '<em class="offnote">此时段不设班次</em>'
-            : r.times.map(function(t){ return "<i>" + t + "</i>"; }).join("")) + "</div>";
-          html += '<div class="dir">' + (r.dir || "—") + "</div>";
-          html += '<div class="n">' + (off ? "" : r.n + " 辆") + "</div>";
-          html += "</div>";
+          var times = off
+            ? '<em class="offnote">此时段不设班次</em>'
+            : r.times.map(function(t){
+                var cls = "";
+                if(isActive && toMin(t) < state.min) cls = "past";
+                if(isActive && next && toMin(t) === next.m) cls = "next";
+                return '<i class="' + cls + '">' + t + "</i>";
+              }).join("");
+          rowsHtml += '<div class="busrow' + (off ? " off" : "") + '">';
+          rowsHtml += '<div class="times">' + times + "</div>";
+          rowsHtml += '<div class="dir">' + (r.dir || "—") + "</div>";
+          rowsHtml += '<div class="n">' + (off ? "" : r.n + " 辆") + "</div>";
+          rowsHtml += "</div>";
         });
-        html += "</div>";
+        html += '<div class="daygroup ' + (isActive ? "is-active" : "is-dim") + '">';
+        html += "<h3>" + d.name + (d.sub ? "<span>" + d.sub + "</span>" : "") +
+                (isActive ? '<span class="here">所选日期适用</span>' : "") + "</h3>";
+        html += rowsHtml + "</div>";
       });
-    } else if(g.type === "map"){
-      html += '<div class="maptabs" role="group" aria-label="选择校区地图">';
-      g.maps.forEach(function(m, i){
-        html += '<button type="button" data-map="' + m.campus + '" aria-pressed="' + (i === 0) + '">' + m.name + "</button>";
-      });
-      html += "</div>";
-      g.maps.forEach(function(m, i){
-        html += '<div class="mapbox" data-mapbox="' + m.campus + '"' + (i === 0 ? "" : " hidden") + ">";
-        html += '<a href="' + m.file + '" target="_blank" rel="noopener" aria-label="打开' + m.name + "平面图原图\">";
-        html += '<img src="' + m.file + '" alt="中国农业大学' + m.name + '平面图（基建处现状图）" width="' + m.ratio.split(" / ")[0] + '" height="' + m.ratio.split(" / ")[1] + '" loading="' + (i === 0 ? "eager" : "lazy") + '" decoding="async">';
-        html += "</a>";
-        html += '<div class="mapfoot"><span>' + m.addr + "</span>";
-        html += '<span><a href="' + m.source + '" target="_blank" rel="noopener">基建处原图 ↗</a> · 点图看大图</span></div>';
-        html += "</div>";
-      });
-    } else {
-      html += '<div class="axis rg"><span></span><div class="scale">' +
-        ["0","6","12","18","24"].map(function(t, i){
-          return '<span style="left:' + (i * 25) + '%">' + t + "</span>";
-        }).join("") + "</div></div>";
-      html += '<ul class="rows">';
-      g.items.forEach(function(it){
-        var segs = it.iv.map(function(s){
-          return '<span class="sg" style="left:' + (s[0] / 1440 * 100).toFixed(3) + "%;width:" +
-            ((s[1] - s[0]) / 1440 * 100).toFixed(3) + '%"></span>';
-        }).join("");
-        var search = (g.label + g.en + it.name + (it.place || "") + it.phone + it.campusLabel + (it.tag || "")).toLowerCase();
-        html += '<li class="row rg" data-id="' + it.id + '" data-campus="' + it.campus + '" data-search="' + esc(search) + '">';
-        html += '<div class="who"><span class="nm">' + esc(it.name) + (it.place ? '<span class="pl">' + esc(it.place) + "</span>" : "") + "</span>";
-        html += '<a class="tel" href="' + telHref(it.phone) + '">' + it.phone + "</a></div>";
-        html += '<div class="track">' + segs + '<span class="mk" data-mk="' + it.id + '"></span></div>';
-        html += '<div class="hours"><span class="st" data-st="' + it.id + '"></span>';
-        html += '<span class="hrs">' + hoursText(it) + (it.tag ? " · " + it.tag : "") + "</span></div>";
-        html += "</li>";
-      });
-      html += "</ul>";
     }
-    if(g.note) html += '<p class="grp-note">' + g.note + "</p>";
-    html += "</section>";
-  });
 
-  var emptyEl = document.getElementById("empty");
-  mainEl.insertAdjacentHTML("beforeend", html);
-  mainEl.appendChild(emptyEl);
+    body.innerHTML = html;
 
-  /* ---------- 状态刷新 ---------- */
-  var ITEM = {};
-  GROUPS.forEach(function(g){
-    if(g.type) return;
-    g.items.forEach(function(it){ ITEM[it.id] = it; });
-  });
-
-  function busToday(){
-    var dow = new Date().getDay();
-    var key = (dow === 0 || dow === 6) ? "weekend" : "weekday";
-    for(var i = 0; i < GROUPS.length; i++){
-      if(GROUPS[i].id === "bus"){
-        var days = GROUPS[i].days;
-        for(var j = 0; j < days.length; j++) if(days[j].key === key) return days[j];
-      }
+    var meta = document.querySelector("[data-bus-meta]");
+    if(meta){
+      var d = dateOf(state.day);
+      var label = state.day === 0 ? "今天" : state.day === 1 ? "明天" : "后天";
+      var keyName = activeKey === "weekday" ? "工作日" : "双休日";
+      var nx = next
+        ? "· 下一班 <b>" + fmt(next.m) + "</b>" + (next.dir ? " " + next.dir : "（方向未标注）")
+        : (qOK ? "· 当日班次已发完" : "");
+      meta.innerHTML = "<span>" + label + " " + (d.getMonth() + 1) + "/" + d.getDate() + " " + DAYS[d.getDay()] + " · " + keyName + "</span>" + (nx ? "<span>" + nx + "</span>" : "");
     }
-    return null;
   }
 
-  function tick(){
+  /* ================= 渲染：密度条 ================= */
+  var densityKey = null;
+  function renderDensity(){
+    if(densityKey === state.campus) return;
+    densityKey = state.campus;
+    var items = [];
+    DATA.forEach(function(g){
+      if(g.type) return;
+      g.items.forEach(function(it){
+        if(state.campus === "all" || it.campus === state.campus) items.push(it);
+      });
+    });
+
+    var N = 72, W = 720, H = 56;
+    var counts = [], max = 1, i, k;
+    for(i = 0; i < N; i++){
+      var m = (i + 0.5) * (1440 / N);
+      var c = 0;
+      for(k = 0; k < items.length; k++){
+        if(statusOf(items[k], m).open) c++;
+      }
+      counts.push(c);
+      if(c > max) max = c;
+    }
+
+    var pts = counts.map(function(c, idx){
+      var x = idx * (W / N);
+      var y = H - 3 - (c / max) * (H - 14);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" L");
+
+    var d = "M0," + H + " L0," + (H - 3 - (counts[0] / max) * (H - 14)).toFixed(1) +
+            " L" + pts + " L" + W + "," + H + " Z";
+
+    var line = "M0," + (H - 3 - (counts[0] / max) * (H - 14)).toFixed(1) + " L" + pts;
+
+    var grid = [0.25, 0.5, 0.75].map(function(p){
+      return '<line x1="' + (p * W) + '" y1="0" x2="' + (p * W) + '" y2="' + H +
+             '" stroke="#171A10" stroke-opacity=".07" stroke-width="1"/>';
+    }).join("");
+
+    document.getElementById("density").innerHTML =
+      grid +
+      '<path d="' + d + '" fill="#0F6A43" fill-opacity=".13"/>' +
+      '<path d="' + line + '" fill="none" stroke="#0F6A43" stroke-width="1.6" stroke-opacity=".85" stroke-linejoin="round"/>';
+  }
+
+  /* ================= 渲染：汇总 ================= */
+  function renderVerdict(){
+    var total = 0, open = 0, east = 0, west = 0, eastAll = 0, westAll = 0;
+    DATA.forEach(function(g){
+      if(g.type) return;
+      g.items.forEach(function(it){
+        if(state.campus !== "all" && it.campus !== state.campus) return;
+        total++;
+        if(it.campus === "east") eastAll++; else westAll++;
+        if(statusOf(it, state.min).open){
+          open++;
+          if(it.campus === "east") east++; else west++;
+        }
+      });
+    });
+
+    var d = dateOf(state.day);
+    var dayLabel = state.day === 0 ? "今天" : state.day === 1 ? "明天" : "后天";
+    var when = dayLabel + " " + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + DAYS[d.getDay()] + " " + fmt(state.min);
+
+    var el = document.getElementById("verdict");
+    if(open === 0){
+      el.innerHTML = "<em>" + when + "</em> · 这个时间没有地点开放。换个时间，或关掉「只看开放」。";
+    } else {
+      var side = state.campus === "all"
+        ? "（东区 <b>" + east + "</b> · 西区 <b>" + west + "</b>）"
+        : "";
+      el.innerHTML = "<em>" + when + "</em> · 共 <b>" + open + "</b> / " + total + " 处开放" + side;
+    }
+  }
+
+  /* ================= 渲染：导航计数 ================= */
+  function renderNav(){
+    DATA.forEach(function(g){
+      if(g.type) return;
+      var el = document.querySelector('[data-count="' + g.id + '"]');
+      if(!el) return;
+      var c = 0;
+      g.items.forEach(function(it){
+        if(state.campus !== "all" && it.campus !== state.campus) return;
+        if(statusOf(it, state.min).open) c++;
+      });
+      el.textContent = c;
+      el.parentNode.setAttribute("data-zero", c === 0 ? "true" : "false");
+    });
+  }
+
+  /* ================= 渲染：标记 ================= */
+  function renderMarker(){
+    var pct = state.min / 1440 * 100;
+    document.getElementById("mkLine").style.left = pct + "%";
+    var lb = document.getElementById("mkLabel");
+    lb.textContent = fmt(state.min);
+    lb.style.left = Math.min(94, Math.max(6, pct)) + "%";
+    var bar = document.getElementById("daybar");
+    bar.setAttribute("aria-valuenow", Math.round(state.min));
+    bar.setAttribute("aria-valuetext", fmt(state.min));
+    document.getElementById("tVal").textContent = fmt(state.min);
+    document.getElementById("tInput").value = fmt(state.min);
+    document.getElementById("nowBtn").setAttribute("aria-pressed", state.followNow ? "true" : "false");
+    var dl = state.day === 0 ? "今天" : state.day === 1 ? "明天" : "后天";
+    document.getElementById("barWhenText").textContent = dl + " " + fmt(state.min);
+  }
+
+  /* ================= 渲染：总调度 ================= */
+  var emptyEl = document.getElementById("empty");
+  var hitsEl = document.getElementById("hits");
+
+  function render(){
+    var shownTotal = 0;
+    DATA.forEach(function(g){
+      if(g.type === "bus") return;
+      var r = renderList(g);
+      shownTotal += r.shown;
+    });
+    renderBus();
+    renderDensity();
+    renderVerdict();
+    renderNav();
+    renderMarker();
+
+    DATA.forEach(function(g){
+      var sec = document.getElementById("g-" + g.id);
+      if(g.type === "bus") return;
+      var has = document.querySelectorAll('[data-rows="' + g.id + '"] .row').length;
+      sec.hidden = has === 0;
+    });
+
+    var busSec = document.getElementById("g-bus");
+    if(busSec) busSec.hidden = state.q ? document.querySelectorAll(".busrow").length === 0 : false;
+
+    navLinks.forEach(function(a){
+      var sec = document.getElementById("g-" + a.getAttribute("data-sec"));
+      a.setAttribute("data-off", sec && sec.hidden ? "true" : "false");
+    });
+
+    hitsEl.textContent = state.q.trim() ? shownTotal + " 条" : "";
+    var none = shownTotal === 0 && (!state.q || document.querySelectorAll(".busrow").length === 0);
+    emptyEl.hidden = !none;
+    if(none){
+      document.getElementById("emptyText").textContent = state.onlyOpen
+        ? "这个时间这些地方都没开门。关掉「只看开放」，就能看到全天所有时段。"
+        : "没有匹配的地点。换个关键词试试，比如「食堂」「研楼」「6273」。";
+    }
+    spy();
+  }
+
+  /* ================= 时间 ================= */
+  function setMin(m, fromUser){
+    if(fromUser) state.followNow = false;
+    state.min = Math.max(0, Math.min(1439, m));
+    render();
+  }
+
+  var tInput = document.getElementById("tInput");
+  document.getElementById("tslot").addEventListener("click", function(){
+    if(tInput.showPicker){
+      try { tInput.showPicker(); } catch(err){ tInput.focus(); }
+    } else {
+      tInput.focus();
+    }
+  });
+  tInput.addEventListener("change", function(){
+    if(!tInput.value) return;
+    state.followNow = false;
+    state.min = toMin(tInput.value);
+    render();
+  });
+
+  document.getElementById("nowBtn").addEventListener("click", function(){
+    state.followNow = true;
+    state.day = 0;
+    state.min = nowMin();
+    document.querySelectorAll("[data-day]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-day") === "0" ? "true" : "false");
+    });
+    render();
+  });
+
+  document.querySelectorAll("[data-day]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.day = +b.getAttribute("data-day");
+      document.querySelectorAll("[data-day]").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  /* 密度条：点击 / 拖动改时间 */
+  var bar = document.getElementById("daybar");
+  var dragging = false;
+
+  function minFromEvent(e){
+    var r = bar.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    var p = Math.max(0, Math.min(1, x / r.width));
+    return Math.round(p * 1439 / 5) * 5;
+  }
+  bar.addEventListener("pointerdown", function(e){
+    dragging = true;
+    if(bar.setPointerCapture) bar.setPointerCapture(e.pointerId);
+    setMin(minFromEvent(e), true);
+  });
+  bar.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    setMin(minFromEvent(e), true);
+  });
+  window.addEventListener("pointerup", function(){ dragging = false; });
+  window.addEventListener("pointercancel", function(){ dragging = false; });
+
+  bar.addEventListener("keydown", function(e){
+    var step = e.shiftKey ? 60 : 5, k = e.key;
+    if(k === "ArrowRight" || k === "ArrowUp"){ setMin(state.min + step, true); e.preventDefault(); }
+    else if(k === "ArrowLeft" || k === "ArrowDown"){ setMin(state.min - step, true); e.preventDefault(); }
+    else if(k === "Home"){ setMin(0, true); e.preventDefault(); }
+    else if(k === "End"){ setMin(1439, true); e.preventDefault(); }
+  });
+
+  /* ================= 筛选控件 ================= */
+  var qEl = document.getElementById("q");
+  var qTimer = null;
+  qEl.addEventListener("input", function(){
+    state.q = qEl.value;
+    if(qTimer) clearTimeout(qTimer);
+    qTimer = setTimeout(render, 70);
+  });
+
+  document.querySelectorAll("[data-campus]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.campus = b.getAttribute("data-campus");
+      document.querySelectorAll(".seg [data-campus]").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      if(state.campus !== "all"){
+        var tab = document.querySelector('[data-map="' + state.campus + '"]');
+        if(tab) tab.click();
+      }
+      render();
+    });
+  });
+
+  var onlyEl = document.getElementById("onlyOpen");
+  onlyEl.addEventListener("change", function(e){
+    state.onlyOpen = e.target.checked;
+    onlyEl.parentNode.classList.toggle("is-on", state.onlyOpen);
+    render();
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    state.q = ""; state.campus = "all"; state.onlyOpen = false;
+    qEl.value = "";
+    onlyEl.checked = false;
+    onlyEl.parentNode.classList.remove("is-on");
+    document.querySelectorAll(".seg [data-campus]").forEach(function(x){
+      x.setAttribute("aria-pressed", x.getAttribute("data-campus") === "all" ? "true" : "false");
+    });
+    render();
+  });
+
+  /* 地图切换 */
+  document.querySelectorAll(".maptabs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var c = b.getAttribute("data-map");
+      document.querySelectorAll(".maptabs button").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      document.querySelectorAll("[data-mapbox]").forEach(function(box){
+        box.hidden = box.getAttribute("data-mapbox") !== c;
+      });
+    });
+  });
+
+  /* ================= 导航：滚动同步 ================= */
+  var navEl = document.getElementById("nav");
+  var navLinks = [].slice.call(navEl.querySelectorAll("a"));
+  var suppressUntil = 0;
+
+  function setActive(id){
+    navLinks.forEach(function(a){
+      var on = a.getAttribute("data-sec") === id;
+      a.setAttribute("aria-current", on ? "true" : "false");
+      if(on){
+        var left = a.offsetLeft, w = a.offsetWidth;
+        if(left < navEl.scrollLeft + 8 || left + w > navEl.scrollLeft + navEl.clientWidth - 8){
+          if(navEl.scrollTo) navEl.scrollTo({left: Math.max(0, left - 24), behavior: "smooth"});
+          else navEl.scrollLeft = Math.max(0, left - 24);
+        }
+      }
+    });
+  }
+
+  function spy(){
+    if(Date.now() < suppressUntil) return;
+    var secs = [].slice.call(document.querySelectorAll("section[data-sec]")).filter(function(s){ return !s.hidden; });
+    if(!secs.length) return;
+    var barH = document.querySelector(".bar").offsetHeight || 54;
+    var line = window.scrollY + barH + Math.min(140, window.innerHeight * 0.28);
+    var cur = secs[0].getAttribute("data-sec");
+    secs.forEach(function(s){
+      if(s.offsetTop <= line) cur = s.getAttribute("data-sec");
+    });
+    if(window.innerHeight + window.scrollY >= document.body.scrollHeight - 4){
+      cur = secs[secs.length - 1].getAttribute("data-sec");
+    }
+    setActive(cur);
+  }
+
+  var spyTick = 0;
+  window.addEventListener("scroll", function(){
+    var now = Date.now();
+    if(now - spyTick < 60) return;
+    spyTick = now;
+    spy();
+  }, {passive:true});
+  window.addEventListener("resize", spy);
+
+  document.getElementById("barWhen").addEventListener("click", function(){
+    var c = document.querySelector(".console");
+    suppressUntil = Date.now() + 700;
+    window.scrollTo({top: Math.max(0, c.offsetTop - 12), behavior: "smooth"});
+  });
+
+  navLinks.forEach(function(a){
+    a.addEventListener("click", function(){
+      suppressUntil = Date.now() + 700;
+      setActive(a.getAttribute("data-sec"));
+    });
+  });
+
+  /* ================= 时钟 ================= */
+  function tickClock(){
     var d = new Date();
     document.getElementById("clock").textContent =
       (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" +
       (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
     document.getElementById("today").textContent = DAYS[d.getDay()];
-
-    var n = nowMin(), pct = (n / 1440 * 100).toFixed(3) + "%";
-
-    document.querySelectorAll("[data-mk]").forEach(function(el){ el.style.left = pct; });
-
-    var counts = {};
-    document.querySelectorAll("[data-st]").forEach(function(el){
-      var it = ITEM[el.getAttribute("data-st")];
-      if(!it) return;
-      var s = statusOf(it);
-      el.textContent = s.text;
-      el.className = "st " + (s.open ? "open" : "closed");
-      var gid = it.id.split("-")[0];
-      counts[gid] = counts[gid] || {open:0, total:0};
-      counts[gid].total++;
-      if(s.open) counts[gid].open++;
-    });
-
-    document.querySelectorAll("[data-open-count]").forEach(function(el){
-      var gid = el.getAttribute("data-open-count"), c = counts[gid];
-      if(!c) return;
-      el.innerHTML = "此刻 <b>" + c.open + "</b> / " + c.total + " 处开放";
-    });
-
-    var nx = document.querySelector("[data-next]");
-    if(nx){
-      var day = busToday(), best = null;
-      if(day){
-        day.rows.forEach(function(r){
-          if(!r.dir) return;
-          r.times.forEach(function(t){
-            var m = toMin(t);
-            if(m > n && (!best || m < best.m)) best = {m:m, dir:r.dir, n:r.n};
-          });
-        });
-      }
-      nx.innerHTML = best
-        ? "下一班 <b>" + fmtNum(best.m) + "</b> " + best.dir + "（" + best.n + " 辆）"
-        : "今日班次已发完";
+    if(state.followNow && state.day === 0){
+      state.min = nowMin();
+      render();
     }
   }
 
-  /* ---------- 筛选 ---------- */
-  var state = {q:"", campus:"all", cat:"all", onlyOpen:false};
-  var hitsEl = document.getElementById("hits");
-
-  function apply(){
-    var q = state.q.trim().toLowerCase();
-    var shown = 0;
-
-    GROUPS.forEach(function(g){
-      var sec = document.getElementById("g-" + g.id);
-      var catOK = state.cat === "all" || state.cat === g.id;
-      var visible = 0;
-
-      if(g.type === "map"){
-        if(catOK && q){
-          var text = g.label + g.maps.map(function(m){ return m.name + m.addr; }).join("");
-          catOK = text.toLowerCase().indexOf(q) !== -1;
-        }
-        sec.hidden = !catOK;
-        if(!sec.hidden) shown += 1;
-        return;
-      }
-
-      if(g.type === "bus"){
-        if(catOK && q){
-          var bt = (g.label + g.en + "东西校区班车时刻表发车" + g.days.map(function(d){
-            return d.name + d.sub + d.rows.map(function(r){ return r.dir + r.times.join(""); }).join("");
-          }).join("")).toLowerCase();
-          catOK = bt.indexOf(q) !== -1;
-        }
-        sec.hidden = !catOK;
-        if(!sec.hidden) shown += 1;
-        return;
-      }
-
-      if(catOK){
-        sec.querySelectorAll(".row").forEach(function(row){
-          var ok = !q || row.getAttribute("data-search").indexOf(q) !== -1;
-          if(ok && state.campus !== "all" && row.getAttribute("data-campus") !== state.campus) ok = false;
-          if(ok && state.onlyOpen && g.id !== "bus"){
-            ok = statusOf(ITEM[row.getAttribute("data-id")]).open;
-          }
-          row.hidden = !ok;
-          if(ok) visible++;
-        });
-      }
-      if(visible) shown += visible;
-      sec.hidden = !catOK || visible === 0;
-    });
-
-    hitsEl.textContent = shown ? shown + " 条" : "";
-    var none = shown === 0;
-    emptyEl.hidden = !none;
-    if(none){
-      document.getElementById("emptyText").textContent =
-        state.onlyOpen ? "此刻这些地方都没开门。关掉「只看此刻开放」，能看到全天所有时段。"
-                       : "没有匹配的地点。换个关键词试试，比如「食堂」「研楼」「6273」。";
-    }
-  }
-
-  document.getElementById("q").addEventListener("input", function(e){
-    state.q = e.target.value;
-    apply();
-  });
-
-  document.querySelectorAll(".seg button").forEach(function(b){
-    b.addEventListener("click", function(){
-      state.campus = b.getAttribute("data-campus");
-      document.querySelectorAll(".seg button").forEach(function(x){
-        x.setAttribute("aria-pressed", x === b ? "true" : "false");
-      });
-      var tab = document.querySelector('[data-map="' + state.campus + '"]');
-      if(tab) tab.click();
-      apply();
-    });
-  });
-
-  chipsEl.addEventListener("click", function(e){
-    var b = e.target.closest("button[data-cat]");
-    if(!b) return;
-    state.cat = b.getAttribute("data-cat");
-    chipsEl.querySelectorAll("button").forEach(function(x){
-      x.setAttribute("aria-pressed", x === b ? "true" : "false");
-    });
-    apply();
-  });
-
-  document.getElementById("onlyOpen").addEventListener("change", function(e){
-    state.onlyOpen = e.target.checked;
-    apply();
-  });
-
-  mainEl.addEventListener("click", function(e){
-    var b = e.target.closest("button[data-map]");
-    if(!b) return;
-    var c = b.getAttribute("data-map");
-    b.parentNode.querySelectorAll("button").forEach(function(x){
-      x.setAttribute("aria-pressed", x === b ? "true" : "false");
-    });
-    mainEl.querySelectorAll("[data-mapbox]").forEach(function(box){
-      box.hidden = box.getAttribute("data-mapbox") !== c;
-    });
-  });
-
-  document.getElementById("reset").addEventListener("click", function(){
-    state = {q:"", campus:"all", cat:"all", onlyOpen:false};
-    document.getElementById("q").value = "";
-    document.getElementById("onlyOpen").checked = false;
-    document.querySelectorAll(".seg button").forEach(function(x){
-      x.setAttribute("aria-pressed", x.getAttribute("data-campus") === "all" ? "true" : "false");
-    });
-    chipsEl.querySelectorAll("button").forEach(function(x){
-      x.setAttribute("aria-pressed", x.getAttribute("data-cat") === "all" ? "true" : "false");
-    });
-    apply();
-  });
-
-  /* ---------- 启动 ---------- */
-  tick();
-  apply();
-  setInterval(tick, 30000);
+  /* ================= 启动 ================= */
+  state.min = nowMin();
+  render();
+  setActive("food");
+  tickClock();
+  setInterval(tickClock, 20000);
 })();
 </script>
 </body>
