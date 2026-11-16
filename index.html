@@ -72,48 +72,45 @@
   .dock-in{padding-block:clamp(6px,.9vw,8px) clamp(5px,.8vw,7px)}
   .dock-main{display:flex;align-items:center;gap:clamp(.35rem,1.3vw,.8rem)}
 
-  .days{display:flex;gap:.22rem;flex:0 0 auto}
-  .days button{
-    min-height:30px;padding:.1em .58em;border:1px solid var(--rule);border-radius:2px;
-    background:transparent;color:var(--ink-2);font-family:var(--sans);
-    font-size:12.5px;cursor:pointer;white-space:nowrap;
-    transition:background .12s,color .12s,border-color .12s;
-  }
-  .days button:hover{border-color:var(--green);color:var(--green)}
-  .days button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#F6F8EF;font-weight:600}
-
   /* 时间滑轨 */
   .rail{
-    position:relative;flex:1 1 90px;min-width:56px;height:30px;
-    display:flex;align-items:center;cursor:pointer;touch-action:none;
+    position:relative;flex:1 1 90px;min-width:56px;height:34px;
+    display:flex;align-items:flex-start;cursor:pointer;touch-action:none;
     -webkit-tap-highlight-color:transparent;
   }
   .rail:focus-visible{outline-offset:2px;border-radius:2px}
   .rail-base{
-    position:absolute;left:0;right:0;top:50%;margin-top:-3.5px;height:7px;
+    position:absolute;left:0;right:0;top:7px;height:7px;
     border-radius:3px;background-color:#E4E7D6;
     background-image:repeating-linear-gradient(to right,rgba(23,26,16,.15) 0 1px,transparent 1px 100%);
     background-size:calc(100%/24) 100%;
     box-shadow:inset 0 0 0 1px rgba(23,26,16,.05);
   }
   .rail-night{
-    position:absolute;left:0;right:0;top:50%;margin-top:-3.5px;height:7px;border-radius:3px;
+    position:absolute;left:0;right:0;top:7px;height:7px;border-radius:3px;
     background:linear-gradient(to right,
       rgba(23,26,16,.10) 0 25%, rgba(23,26,16,0) 25% 91.67%, rgba(23,26,16,.10) 91.67% 100%);
     pointer-events:none;
   }
   .rail .nowMark{
-    position:absolute;top:4px;bottom:4px;width:1px;margin-left:-.5px;
+    position:absolute;top:6px;height:9px;width:1px;margin-left:-.5px;
     background:rgba(15,106,67,.5);pointer-events:none;
   }
   .rail .knob{
-    position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--signal);
+    position:absolute;top:3px;height:12px;width:2px;margin-left:-1px;background:var(--signal);
     pointer-events:none;
   }
   .rail .knob::after{
-    content:"";position:absolute;top:2px;left:-3px;width:8px;height:8px;
+    content:"";position:absolute;top:-1px;left:-3px;width:8px;height:8px;
     background:var(--signal);border-radius:50%;
   }
+  .rail .tick{
+    position:absolute;bottom:0;line-height:1;transform:translateX(-50%);
+    font-family:var(--mono);font-size:9.5px;color:var(--ink-3);
+    pointer-events:none;letter-spacing:.02em;
+  }
+  .rail .tick.i0{left:0;transform:none}
+  .rail .tick.i24{left:100%;transform:translateX(-100%)}
 
   .tslot{position:relative;display:inline-flex;flex:0 0 auto}
   .tval{
@@ -183,6 +180,7 @@
     margin-left:auto;display:flex;align-items:baseline;gap:.35rem 1rem;flex-wrap:wrap;
     font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
   }
+  .sec-meta [data-bus-meta]{display:flex;align-items:baseline;gap:.35rem .8rem;flex-wrap:wrap}
   .sec-meta b{color:var(--green);font-weight:600;font-variant-numeric:tabular-nums}
   .sec-meta a{font-size:11.5px}
   .sec-note{
@@ -261,8 +259,8 @@
     font-family:var(--sans);font-size:11px;font-weight:600;color:var(--green);
     background:var(--green-soft);padding:.02em .45em;border-radius:2px;
   }
+  .daygroup + .daygroup{margin-top:clamp(1.1rem,2.2vw,1.5rem)}
   .daygroup.is-active > h3{color:var(--green)}
-  .daygroup.is-dim{opacity:.62}
   .busrow{
     display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;
     padding-block:.34rem;border-bottom:1px solid var(--rule-soft);min-height:34px;
@@ -309,10 +307,11 @@
   }
   footer p{margin:0 0 .5em;max-width:62em;font-size:clamp(11.8px,1.3vw,12.6px);color:var(--ink-2);line-height:1.7}
   footer .colophon{
-    display:flex;flex-wrap:wrap;gap:.2em .8em;margin-top:1em;margin-bottom:0;
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+    gap:.2em .8em;margin-top:1em;margin-bottom:0;max-width:none;
     font-family:var(--mono);font-size:11px;color:var(--mute);
   }
-  .sig{font-family:var(--mono);font-size:.82em;color:#606652;letter-spacing:.02em}
+  .sig{margin-left:auto;text-align:right;font-family:inherit;font-size:1em;color:var(--mute);letter-spacing:.04em}
 
   @media (max-width:820px){
     .dock-sub{gap:.2rem .55rem}
@@ -329,8 +328,7 @@
     h1{font-size:21px;margin-top:.35rem}
     .lede{font-size:12.5px;margin-top:.35em}
     .dock-in{padding-block:4px 4px}
-    .dock-main{gap:.3rem}
-    .days button{font-size:12px;padding:.1em .45em;min-height:28px}
+    .dock-main{gap:.5rem}
     .tval{font-size:19px}
     .nowbtn{font-size:11px;padding:0 .35em;min-height:24px}
     .dock-sub{gap:.16rem .5rem;margin-top:.2rem;padding-top:.2rem}
@@ -363,11 +361,6 @@
   <section class="dock" aria-label="查询条件">
     <div class="dock-in wrap">
       <div class="dock-main">
-        <div class="days" role="group" aria-label="选择日期">
-          <button type="button" data-day="0" aria-pressed="true">今天</button>
-          <button type="button" data-day="1" aria-pressed="false">明天</button>
-          <button type="button" data-day="2" aria-pressed="false">后天</button>
-        </div>
         <div class="rail" id="rail" role="slider" tabindex="0"
              aria-label="查询时间：拖动或用方向键调整"
              aria-valuemin="0" aria-valuemax="1439" aria-valuenow="480" aria-valuetext="08:00">
@@ -375,6 +368,11 @@
           <div class="rail-night" aria-hidden="true"></div>
           <div class="nowMark" id="nowMark" aria-hidden="true" hidden></div>
           <div class="knob" id="knob" aria-hidden="true"></div>
+          <span class="tick i0" aria-hidden="true">0</span>
+          <span class="tick" style="left:25%" aria-hidden="true">6</span>
+          <span class="tick" style="left:50%" aria-hidden="true">12</span>
+          <span class="tick" style="left:75%" aria-hidden="true">18</span>
+          <span class="tick i24" aria-hidden="true">24</span>
         </div>
         <div class="tslot" id="tslot">
           <button type="button" class="tval" id="tVal" aria-hidden="true" tabindex="-1">08:00</button>
@@ -435,8 +433,8 @@
 
 <footer class="wrap">
   <p>数据取自中国农业大学后勤与基建处的公开通知：餐饮服务信息 2026.4.7、浴室与教室开放时间 2026.8.27、班车运行时刻表 2026.8.29。页面只做整理排版，不联网抓取，实际时间与班次以现场公告、站牌和后勤通知为准。</p>
-  <p>食堂、浴室、教学楼每天时段相同，选日期只影响班车（工作日 / 双休日 / 法定节假日）；调休与临时调整以学校通知为准。监督与咨询：饮食服务 62732964 / 62737730 · 东区浴室 62737894 · 西区浴室 62732385 · 东区班车 62738202。洗浴预约在微信小程序「农大e卡」→ 个人中心 → 用水服务。</p>
-  <p class="colophon"><span>整理 · 2026.11 · 仅供校内同学参考</span><span class="sig">© 2026 swt · AI 辅助生成</span></p>
+  <p>食堂、浴室、教学楼每天时段相同，没有日期之分；只有班车分工作日、双休日与法定节假日几套时刻表，班车区里逐套列出并标出今天用哪套。调休与临时调整以学校通知为准。监督与咨询：饮食服务 62732964 / 62737730 · 东区浴室 62737894 · 西区浴室 62732385 · 东区班车 62738202。洗浴预约在微信小程序「农大e卡」→ 个人中心 → 用水服务。</p>
+  <p class="colophon"><span>整理 · 2026.11 · 仅供校内同学参考</span><span class="sig">版权 · 2026 swt · AI 辅助生成</span></p>
 </footer>
 
 <script>
@@ -522,7 +520,7 @@
     {
       id:"bus", label:"班车", en:"东西校区往返",
       date:"2026.8.29", src:"./assets/src-bus.png", srcLabel:"后勤原表", type:"bus",
-      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向。「下一班」按所选日期的官方时刻表推算，原表未标方向的班次照常计入、只是不显示方向；节假日、调休与临时调整以实际发车为准。",
+      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向。「下一班」只按今天那张表推算，原表未标方向的班次照常计入、只是不显示方向；节假日、调休与临时调整以实际发车为准。",
       days:[
         {key:"weekday", name:"工作日", sub:"周一至周五", rows:[
           {times:["7:10"], dir:"东区 → 西区", n:1},
@@ -602,15 +600,11 @@
   }
 
   /* ================= 状态 ================= */
-  var state = { day: 0, min: nowMin(), followNow: true, campus: "all" };
+  var state = { min: nowMin(), followNow: true, campus: "all" };
 
-  function dateOf(offset){
-    var d = new Date();
-    d.setDate(d.getDate() + offset);
-    return d;
-  }
-  function busKeyOf(offset){
-    var dow = dateOf(offset).getDay();
+  /* 今天套用哪张班车表（法定节假日、调休无法判断，页面只标出「工作日 / 双休日」两套，其余照原表列出） */
+  function busKeyOf(){
+    var dow = new Date().getDay();
     return (dow === 0 || dow === 6) ? "weekend" : "weekday";
   }
 
@@ -668,7 +662,7 @@
   function renderBus(){
     var g = SECTION.bus;
     var body = document.querySelector("[data-bus-body]");
-    var activeKey = busKeyOf(state.day);
+    var activeKey = busKeyOf();
     var html = "", next = null, activeDay = null;
 
     g.days.forEach(function(d){
@@ -703,9 +697,9 @@
         rowsHtml += '<div class="n">' + (off ? "" : r.n + " 辆") + "</div>";
         rowsHtml += "</div>";
       });
-      html += '<div class="daygroup ' + (isActive ? "is-active" : "is-dim") + '">';
+      html += '<div class="daygroup' + (isActive ? " is-active" : "") + '">';
       html += "<h3>" + d.name + (d.sub ? "<span>" + d.sub + "</span>" : "") +
-              (isActive ? '<span class="here">所选日期适用</span>' : "") + "</h3>";
+              (isActive ? '<span class="here">今天</span>' : "") + "</h3>";
       html += rowsHtml + "</div>";
     });
 
@@ -713,11 +707,11 @@
 
     var meta = document.querySelector("[data-bus-meta]");
     if(meta){
-      var keyName = activeKey === "weekday" ? "按工作日表" : "按双休日表";
+      var keyName = activeKey === "weekday" ? "今天按工作日表发车" : "今天按双休日表发车";
       meta.innerHTML = "<span>" + keyName + "</span><span>" +
         (next
           ? "下一班 <b>" + fmt(next.m) + "</b>" + (next.dir ? " " + next.dir : "（方向未标注）")
-          : "当日班次已发完") + "</span>";
+          : "今天班次已发完") + "</span>";
     }
   }
 
@@ -734,12 +728,8 @@
     document.getElementById("nowBtn").setAttribute("aria-pressed", state.followNow ? "true" : "false");
 
     var nm = document.getElementById("nowMark");
-    if(state.day === 0){
-      nm.hidden = false;
-      nm.style.left = (nowMin() / 1440 * 100) + "%";
-    } else {
-      nm.hidden = true;
-    }
+    nm.hidden = false;
+    nm.style.left = (nowMin() / 1440 * 100) + "%";
   }
 
   /* ================= 渲染：总调度 ================= */
@@ -774,13 +764,6 @@
     state.min = Math.max(0, Math.min(1439, m));
     render();
   }
-  function setDay(d){
-    state.day = d;
-    document.querySelectorAll("[data-day]").forEach(function(b){
-      b.setAttribute("aria-pressed", +b.getAttribute("data-day") === d ? "true" : "false");
-    });
-    render();
-  }
 
   var tInput = document.getElementById("tInput");
   document.getElementById("tslot").addEventListener("click", function(){
@@ -795,14 +778,10 @@
     setMin(toMin(tInput.value));
   });
 
-  document.querySelectorAll("[data-day]").forEach(function(b){
-    b.addEventListener("click", function(){ setDay(+b.getAttribute("data-day")); });
-  });
-
   document.getElementById("nowBtn").addEventListener("click", function(){
     state.followNow = true;
     state.min = nowMin();
-    setDay(0);
+    render();
   });
 
   /* 滑轨：点击 / 拖动改时间 */
@@ -921,7 +900,7 @@
     var d = new Date();
     document.getElementById("stamp").textContent =
       (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 " + DAYS[d.getDay()];
-    if(state.followNow && state.day === 0){
+    if(state.followNow){
       state.min = nowMin();
       render();
     }
