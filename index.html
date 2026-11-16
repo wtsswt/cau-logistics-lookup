@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国农业大学 便捷查询 · 食堂 浴室 教室 班车 平面图</title>
+<meta name="description" content="中国农业大学东西校区的食堂营业时间、浴室开放时间、教室开放时间、校区间班车时刻与东西校区官方平面图，一处查完。">
+<meta name="theme-color" content="#F0F2E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F6A43'/%3E%3Cpath d='M8 21h16M8 16h16M8 11h16' stroke='%23F0F2E9' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#171A10;
+    --ink-2:#4A4F3C;
+    --ink-3:#5C6254;
+    --paper:#F0F2E9;
+    --card:#FCFDF6;
+    --rule:#D7DBC9;
+    --rule-soft:#E4E7D8;
+    --green:#0F6A43;
+    --signal:#CE4A0E;
+    --col1:minmax(10rem, 15rem);
+    --gap:clamp(.7rem, 2vw, 1.5rem);
+    --sans:"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:clamp(14px, 1.55vw, 15.5px);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#CFE6D6}
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:.2em}
+  [hidden]{display:none !important}
+  :focus-visible{outline:2.5px solid var(--green);outline-offset:3px;border-radius:4px}
+
+  .wrap{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding-inline:clamp(15px, 4vw, 40px);
+  }
+
+  /* ---------- 页头 ---------- */
+  .mast{padding-top:clamp(22px, 4vw, 44px);padding-bottom:clamp(14px, 2.4vw, 22px)}
+  .mast-top{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    font-family:var(--mono);
+    font-size:clamp(10.5px, 1.2vw, 12px);
+    letter-spacing:.06em;
+    color:var(--ink-2);
+  }
+  .mast-top .tag{display:inline-flex;align-items:center;gap:.5em}
+  .mast-top .tag i{width:7px;height:7px;background:var(--green);display:inline-block}
+  .clock{display:inline-flex;align-items:baseline;gap:.55em;white-space:nowrap}
+  .clock b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.12em;letter-spacing:.02em}
+  h1{
+    margin:clamp(.7rem,1.6vw,1.1rem) 0 0;
+    font-size:clamp(27px, 5vw, 44px);
+    line-height:1.12;
+    letter-spacing:-.01em;
+    font-weight:700;
+  }
+  h1 span{color:var(--green);display:block;margin-top:.06em}
+  .lede{
+    margin:.7em 0 0;
+    max-width:34em;
+    color:var(--ink-2);
+    font-size:clamp(13.5px, 1.7vw, 15.5px);
+  }
+  .addr{
+    margin:.9em 0 0;
+    display:flex;flex-wrap:wrap;gap:.4em 1.6em;
+    font-family:var(--mono);
+    font-size:clamp(11px, 1.25vw, 12.5px);
+    color:var(--ink-3);
+  }
+  .addr span::before{content:"";display:inline-block;width:.4em;height:.4em;border:1.4px solid var(--green);margin-right:.58em;vertical-align:.05em}
+
+  /* ---------- 工具栏 ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(var(--paper) 82%, rgba(240,242,233,.86));
+    padding-block:clamp(10px,1.6vw,14px) clamp(8px,1.4vw,12px);
+    border-bottom:1px solid var(--rule);
+  }
+  .search{position:relative;display:flex;align-items:center}
+  .search input{
+    width:100%;
+    min-height:48px;
+    padding:.7em 5.4em .7em 2.9em;
+    border:1.5px solid var(--rule);
+    border-radius:2px;
+    background:var(--card);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:clamp(14px,1.7vw,15.5px);
+    appearance:none;
+  }
+  .search input::placeholder{color:#8B907C}
+  .search input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(15,106,67,.12)}
+  .search::before{
+    content:"";
+    position:absolute;left:1.05em;top:50%;transform:translateY(-50%);
+    width:13px;height:13px;border:1.7px solid var(--ink-2);border-radius:50%;
+    pointer-events:none;
+  }
+  .search::after{
+    content:"";
+    position:absolute;left:calc(1.05em + 11px);top:calc(50% + 4px);
+    width:6px;height:1.7px;background:var(--ink-2);transform:rotate(45deg);
+    pointer-events:none;
+  }
+  .hits{
+    position:absolute;right:.9em;top:50%;transform:translateY(-50%);
+    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap;
+    pointer-events:none;
+  }
+  .filters{
+    display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;
+    margin-top:.65rem;
+    align-items:center;
+  }
+  .seg,.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+  .seg button,.chips button{
+    min-height:44px;
+    padding:.35em .95em;
+    border:1.5px solid var(--rule);
+    border-radius:2px;
+    background:transparent;
+    color:var(--ink-2);
+    font-family:var(--sans);
+    font-size:clamp(13px,1.5vw,14px);
+    cursor:pointer;
+    transition:background .12s, color .12s, border-color .12s;
+  }
+  .seg button:hover,.chips button:hover{border-color:var(--green);color:var(--green)}
+  .seg button[aria-pressed="true"],.chips button[aria-pressed="true"]{
+    background:var(--green);border-color:var(--green);color:#F6F8EF;font-weight:600;
+  }
+  .switch{
+    display:inline-flex;align-items:center;gap:.5em;
+    min-height:44px;cursor:pointer;
+    font-size:clamp(13px,1.5vw,14px);color:var(--ink-2);
+    user-select:none;
+  }
+  .switch input{position:absolute;opacity:0;width:1px;height:1px}
+  .switch i{
+    width:34px;height:20px;border:1.5px solid var(--rule);background:var(--card);
+    border-radius:2px;position:relative;transition:background .14s,border-color .14s;
+  }
+  .switch i::after{
+    content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--rule);
+    border-radius:1px;transition:transform .16s, background .16s;
+  }
+  .switch input:checked + i{background:rgba(15,106,67,.14);border-color:var(--green)}
+  .switch input:checked + i::after{transform:translateX(14px);background:var(--green)}
+  .switch input:focus-visible + i{outline:2.5px solid var(--green);outline-offset:2px}
+
+  .legend{
+    display:flex;align-items:center;gap:.5em;
+    margin:.7rem 0 0;
+    font-family:var(--mono);font-size:11px;color:var(--ink-3);
+  }
+  .legend .k{width:20px;height:9px;background:var(--green);border-radius:1px;display:inline-block}
+  .legend .n{width:2px;height:13px;background:var(--signal);display:inline-block;margin-left:.9em}
+
+  /* ---------- 分区 ---------- */
+  main{padding-bottom:clamp(28px,5vw,56px)}
+  .grp{padding-top:clamp(28px,4.5vw,52px)}
+  .grp-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.2rem;
+    padding-bottom:.75rem;
+    border-bottom:2px solid var(--ink);
+  }
+  .grp-head h2{
+    margin:0;
+    font-size:clamp(18px,2.5vw,22px);
+    font-weight:700;letter-spacing:.02em;
+  }
+  .grp-head h2 em{
+    font-style:normal;font-size:.66em;font-weight:400;
+    color:var(--ink-3);margin-left:.75em;letter-spacing:.02em;
+  }
+  .grp-meta{
+    margin-left:auto;
+    display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  }
+  .grp-meta b{color:var(--green);font-weight:600}
+  .grp-meta a{font-size:11.5px}
+  .grp-note{
+    margin:.85rem 0 0;
+    max-width:62em;
+    font-size:clamp(12px,1.4vw,13px);
+    color:var(--ink-3);
+    line-height:1.65;
+  }
+
+  /* 时间尺 */
+  .rg{display:grid;grid-template-columns:var(--col1) minmax(0,1fr);gap:var(--gap)}
+  .axis{padding:.55rem 0 .1rem;align-items:end}
+  .axis .scale{position:relative;height:15px}
+  .axis .scale span{
+    position:absolute;top:0;
+    font-family:var(--mono);font-size:10.5px;color:#8B907C;
+    transform:translateX(-50%);
+  }
+  .axis .scale span:first-child{transform:none}
+  .axis .scale span:last-child{transform:translateX(-100%)}
+  .axis .scale::after{
+    content:"";position:absolute;left:0;right:0;bottom:-.1rem;height:1px;background:var(--rule-soft);
+  }
+
+  .rows{list-style:none;margin:0;padding:0}
+  .row{
+    grid-template-areas:"who track" "who hours";
+    padding-block:clamp(.62rem,1.3vw,.85rem);
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .row .who{grid-area:who;min-width:0}
+  .row .track{grid-area:track;align-self:center}
+  .row .hours{grid-area:hours;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .7em}
+  .nm{display:block;font-weight:600;font-size:clamp(14px,1.6vw,15px);line-height:1.35}
+  .nm .pl{font-weight:400;color:var(--ink-3);font-size:.85em;margin-left:.5em;white-space:nowrap}
+  .nm .pl::before{content:"·";margin-right:.45em;color:var(--rule)}
+  .tel{
+    display:inline-block;margin-top:.15em;
+    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+    letter-spacing:.03em;
+  }
+  .tel:hover{color:var(--green)}
+
+  .track{
+    position:relative;height:18px;border-radius:2px;overflow:visible;
+    background-color:#E6E9D8;
+    background-image:
+      repeating-linear-gradient(to right, rgba(23,26,16,.16) 0 1px, transparent 1px 100%),
+      repeating-linear-gradient(to right, rgba(23,26,16,.3) 0 1px, transparent 1px 100%);
+    background-size:calc(100%/24) 100%, 25% 100%;
+    box-shadow:inset 0 0 0 1px rgba(23,26,16,.06);
+  }
+  .track .sg{
+    position:absolute;top:3px;bottom:3px;border-radius:1px;
+    background:var(--green);
+  }
+  .track .mk{
+    position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--signal);
+    opacity:.9;
+  }
+  .hrs{
+    font-family:var(--mono);font-size:clamp(11px,1.3vw,12.5px);
+    color:var(--ink-2);line-height:1.5;
+  }
+  .st{
+    display:inline-flex;align-items:center;gap:.4em;
+    padding:.06em .55em;border-radius:2px;
+    background:rgba(15,106,67,.10);
+    font-family:var(--sans);font-size:clamp(11.5px,1.35vw,12.5px);font-weight:600;
+    white-space:nowrap;
+  }
+  .st::before{content:"";width:7px;height:7px;border-radius:50%;border:1.6px solid currentColor}
+  .st.open{color:#0B5C3A}
+  .st.open::before{background:currentColor}
+  .st.closed{color:#5F6557;background:rgba(23,26,16,.055)}
+
+  /* 班车 */
+  .daygroup{margin-top:clamp(.9rem,2vw,1.4rem)}
+  .daygroup > h3{
+    margin:0 0 .1rem;
+    font-size:clamp(13.5px,1.6vw,14.5px);
+    font-weight:700;letter-spacing:.02em;
+  }
+  .daygroup > h3 span{
+    font-weight:400;font-family:var(--mono);font-size:.82em;color:var(--ink-3);margin-left:.6em;
+  }
+  .busrow{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .9rem;
+    padding-block:.5rem;
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .busrow .times{
+    display:flex;flex-wrap:wrap;gap:.3rem;
+    flex:1 1 12rem;min-width:0;max-width:34rem;
+  }
+  .busrow .times i{
+    font-style:normal;font-family:var(--mono);font-size:clamp(12px,1.35vw,12.5px);
+    color:var(--ink);background:var(--card);border:1px solid var(--rule);
+    padding:.08em .45em;border-radius:2px;font-variant-numeric:tabular-nums;
+  }
+  .busrow .dir{
+    font-size:clamp(12px,1.4vw,13px);color:var(--ink-2);
+    min-width:7.2em;
+  }
+  .busrow .n{
+    font-family:var(--mono);font-size:clamp(11.5px,1.3vw,12px);color:var(--ink-3);
+    min-width:3.2em;text-align:right;
+  }
+  .busrow.off .dir{color:var(--ink-3)}
+  .busrow .offnote{font-style:normal;font-size:clamp(12px,1.4vw,13px);color:var(--ink-3)}
+
+  /* 地图 */
+  .maptabs{display:flex;gap:.4rem;margin-top:1rem}
+  .maptabs button{
+    min-height:44px;padding:.3em 1.1em;border:1.5px solid var(--rule);border-radius:2px;
+    background:transparent;color:var(--ink-2);font-family:var(--sans);
+    font-size:clamp(13px,1.5vw,14px);cursor:pointer;
+  }
+  .maptabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+  .mapbox{
+    margin-top:.9rem;
+    background:var(--card);border:1px solid var(--rule);border-radius:2px;
+    padding:clamp(8px,1.4vw,14px);
+  }
+  .mapbox a{display:block}
+  .mapbox img{
+    display:block;width:auto;height:auto;max-width:100%;
+    max-height:min(76vh, 900px);margin:0 auto;
+  }
+  .mapfoot{
+    display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;
+    margin:.7rem 0 0;font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  }
+
+  /* 空状态 */
+  .empty{
+    margin-top:2.5rem;padding:2.2rem 1.4rem;text-align:center;
+    border:1px dashed var(--rule);border-radius:2px;background:var(--card);
+  }
+  .empty p{margin:0 0 1rem;color:var(--ink-2)}
+  .empty button{
+    min-height:44px;padding:.5em 1.4em;border:1.5px solid var(--green);border-radius:2px;
+    background:var(--green);color:var(--paper);font-family:var(--sans);font-size:14px;
+    font-weight:600;cursor:pointer;
+  }
+
+  /* 页脚 */
+  footer{
+    border-top:1px solid var(--rule);
+    padding:clamp(18px,3vw,28px) 0 clamp(24px,4vw,40px);
+  }
+  footer p{margin:0 0 .55em;max-width:60em;font-size:clamp(12px,1.4vw,13px);color:var(--ink-2);line-height:1.7}
+  footer .colophon{
+    display:flex;flex-wrap:wrap;gap:.2em .8em;
+    margin-top:1.1em;margin-bottom:0;
+    font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  }
+  .sig{
+    font-family:var(--mono);
+    font-size:.82em;
+    color:#5E6456;
+    letter-spacing:.02em;
+  }
+
+  /* ---------- 窄屏 ---------- */
+  @media (max-width: 700px){
+    :root{--col1:1fr}
+    .rg{grid-template-columns:1fr;gap:.35rem}
+    .row{grid-template-areas:"who" "track" "hours";gap:.4rem}
+    .axis{display:none}
+    .grp-meta{margin-left:0;width:100%}
+    .clock b{font-size:1.05em}
+    .search input{padding-right:4.6em}
+    .hits{font-size:11px}
+  }
+  @media (max-width: 560px){
+    .mast-top{flex-wrap:wrap;gap:.3rem .8em}
+    .seg button,.chips button{padding:.3em .68em;font-size:13px}
+    .seg,.chips{gap:.35rem}
+    .busrow .dir{min-width:0}
+    .busrow .n{min-width:0;margin-left:auto}
+    .mapbox img{max-height:64vh}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast wrap">
+  <div class="mast-top">
+    <span class="tag"><i></i>CAU 校园速查</span>
+    <span class="clock"><b id="clock">--:--</b><span id="today">—</span></span>
+  </div>
+  <h1>中国农业大学<span>便捷查询</span></h1>
+  <p class="lede">食堂营业、浴室与教室开放、东西校区间班车、两个校区的官方平面图 —— 一页查完，顺带看清此刻哪些地方正开着。</p>
+  <p class="addr">
+    <span>东校区 海淀区清华东路 17 号</span>
+    <span>西校区 海淀区圆明园西路 2 号</span>
+  </p>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search">
+      <label for="q" style="position:absolute;left:-9999px">搜索</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="搜食堂、浴室、教学楼、电话…">
+      <span class="hits" id="hits"></span>
+    </div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="按校区筛选">
+        <button type="button" data-campus="all" aria-pressed="true">全部校区</button>
+        <button type="button" data-campus="east" aria-pressed="false">东校区</button>
+        <button type="button" data-campus="west" aria-pressed="false">西校区</button>
+      </div>
+      <div class="chips" role="group" aria-label="按类别筛选" id="chips"></div>
+      <label class="switch"><input type="checkbox" id="onlyOpen"><i></i>只看此刻开放</label>
+    </div>
+    <div class="legend"><span class="k"></span>开放时段<span class="n"></span>现在</div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <div class="empty" id="empty" hidden>
+    <p id="emptyText">没有匹配的地点。换个关键词，或者取消「只看此刻开放」。</p>
+    <button type="button" id="reset">清除全部筛选</button>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>数据取自中国农业大学后勤与基建处的公开通知：餐饮服务信息 2026.4.7、浴室与教室开放时间 2026.8.27、班车运行时刻表 2026.8.29。页面只做整理排版，不联网抓取，实际时间与班次以现场公告、站牌和后勤通知为准。</p>
+  <p>监督与咨询：饮食服务监督 62732964 / 62737730 · 东区浴室 62737894 · 西区浴室 62732385 · 东区班车 62738202。洗浴预约请在微信小程序「农大e卡」→ 个人中心 → 用水服务 操作。</p>
+  <p class="colophon"><span>整理 · 2026.11 · 仅供校内同学参考</span><span class="sig">© 2026 swt · AI 辅助生成</span></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var DAYS = ["周日","周一","周二","周三","周四","周五","周六"];
+  var DAY_FULL = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+
+  /* ---------- 数据：照 2026 年四份后勤通知逐行录入 ---------- */
+  var GROUPS = [
+    {
+      id:"food", label:"餐饮", en:"各食堂营业时间",
+      date:"2026.4.7", src:"./assets/src-food.jpg", srcLabel:"后勤原表",
+      note:"各食堂按上表时段营业；标注「夜宵餐车供应」的时段由餐车出摊，位置以现场为准。颐三食堂分快餐部与中餐部两处，时间不同。",
+      items:[
+        {campus:"east", name:"公寓一食堂", place:"公主楼一楼", phone:"62737374", tag:"夜宵餐车供应",
+         segs:[["早","6:30","10:30"],["午","10:30","13:00"],["晚","16:30","19:00"],["夜","19:00","22:00"]]},
+        {campus:"east", name:"公寓二食堂", place:"公主楼二楼", phone:"51423508",
+         segs:[["早","6:30","9:30"],["午","10:45","13:25"],["晚","16:45","19:00"],["夜","18:30","21:00"]]},
+        {campus:"east", name:"公寓三食堂", place:"王子楼地下", phone:"62736634",
+         segs:[["早","6:30","10:30"],["午","10:30","13:00"],["晚","16:30","19:00"],["夜","19:00","22:00"]]},
+        {campus:"east", name:"公寓四食堂", place:"研楼一楼", phone:"62737807",
+         segs:[["早","6:30","10:30"],["午","10:30","13:00"],["晚","16:30","19:00"]]},
+        {campus:"east", name:"民族风味食堂", place:"研楼南侧", phone:"62736626",
+         segs:[["早","6:30","9:00"],["午","10:30","13:00"],["晚","16:30","19:00"]]},
+        {campus:"east", name:"风味餐厅", place:"研楼二楼", phone:"62736312",
+         segs:[["","10:00","21:00"]], flat:true},
+        {campus:"west", name:"颐一食堂", place:"", phone:"62733657",
+         segs:[["早","6:40","9:30"],["午","10:40","13:00"],["晚","16:40","19:00"]]},
+        {campus:"west", name:"颐二食堂", place:"风味窗口", phone:"62731996",
+         segs:[["午","10:00","14:00"],["晚","16:30","20:30"]]},
+        {campus:"west", name:"颐三食堂", place:"快餐部", phone:"62732858",
+         segs:[["午","10:30","14:00"],["晚","16:30","19:00"],["夜","19:00","22:30"]]},
+        {campus:"west", name:"颐三食堂", place:"中餐部", phone:"62732858",
+         segs:[["午","10:30","13:30"],["晚","16:30","21:00"]]},
+        {campus:"west", name:"颐四食堂", place:"", phone:"62898318",
+         segs:[["","8:00","22:00"]], flat:true},
+        {campus:"west", name:"和园食堂", place:"一层", phone:"62732968", tag:"夜宵餐车供应",
+         segs:[["早","7:00","10:00"],["午","11:00","13:00"],["晚","17:00","19:00"],["夜","19:00","21:00"]]},
+        {campus:"west", name:"和园食堂", place:"二层", phone:"62732968",
+         segs:[["午","11:00","13:30"],["晚","17:00","19:30"]]},
+        {campus:"west", name:"民族风味食堂", place:"", phone:"62733054",
+         segs:[["早","6:30","9:30"],["午","10:00","14:00"],["晚","16:00","20:00"]]}
+      ]
+    },
+    {
+      id:"bath", label:"洗浴", en:"浴室开放时间",
+      date:"2026.8.27", src:"./assets/src-bath.png", srcLabel:"后勤原表",
+      note:"计费：东区大浴室学生卡 0.2 元/分钟、教职工 0.35 元/分钟；其他浴室按每天累计时长阶梯计价，前 15 分钟 0.2 元/分钟，超 15 分钟后 0.25 元/分钟。预约在微信小程序「农大e卡」→ 个人中心 → 用水服务，进浴室后输入预约码。",
+      items:[
+        {campus:"east", name:"大浴室", place:"研楼东侧 · 一层男部、二层女部", phone:"62737894",
+         segs:[["","15:30","23:30"]]},
+        {campus:"east", name:"一号公寓浴室", place:"公主楼 A、B 座", phone:"62737894",
+         segs:[["","7:00","9:00"],["","12:00","23:30"]]},
+        {campus:"east", name:"三号公寓浴室", place:"一楼北侧", phone:"62737894",
+         segs:[["","7:00","9:00"],["","12:00","23:30"]]},
+        {campus:"east", name:"三号公寓浴室", place:"一楼南侧", phone:"62737894",
+         segs:[["","7:00","9:00"],["","12:00","23:30"]]},
+        {campus:"west", name:"新浴室", place:"原浴室女部 · 二层男部、三层女部", phone:"62732385",
+         segs:[["","7:00","9:00"],["","12:00","23:30"]]}
+      ]
+    },
+    {
+      id:"class", label:"教室", en:"教学楼开放时间",
+      date:"2026.8.27", src:"./assets/src-class.png", srcLabel:"后勤原表",
+      note:"开放时间指教学楼可进出、可自习的时段；具体教室是否空着要避让课表与考试安排，以门口告示和教务系统为准。",
+      items:[
+        {campus:"east", name:"第一教学楼", place:"", phone:"62737494", segs:[["","6:30","23:00"]]},
+        {campus:"east", name:"第二教学楼", place:"", phone:"62736296", segs:[["","6:30","23:00"]]},
+        {campus:"east", name:"第三教学楼", place:"", phone:"62736507", segs:[["","6:30","23:00"]]},
+        {campus:"east", name:"主楼教室", place:"", phone:"62736988", segs:[["","6:30","23:00"]]},
+        {campus:"east", name:"二教 103、105、106、108", place:"通宵自习", phone:"13522767613",
+         segs:[["","0:00","24:00"]], allDay:true},
+        {campus:"west", name:"旧教学楼", place:"", phone:"62731263", segs:[["","6:30","23:00"]]},
+        {campus:"west", name:"新教学楼", place:"", phone:"62731263", segs:[["","6:30","23:00"]]},
+        {campus:"west", name:"兽医 145 教室", place:"", phone:"62731263", segs:[["","6:30","23:00"]]},
+        {campus:"west", name:"土化 174 教室", place:"", phone:"62731263", segs:[["","6:30","23:00"]]},
+        {campus:"west", name:"农学楼周边教室", place:"", phone:"62731263", segs:[["","6:30","23:00"]]},
+        {campus:"west", name:"新教 2115、2117、2119、2121、2123", place:"通宵自习", phone:"62731263",
+         segs:[["","0:00","24:00"]], allDay:true}
+      ]
+    },
+    {
+      id:"bus", label:"班车", en:"东西校区往返",
+      date:"2026.8.29", src:"./assets/src-bus.png", srcLabel:"后勤原表", type:"bus",
+      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向。「下一班」按官方时刻表推算，只统计标注了方向的班次，节假日、调休与临时调整以实际发车为准。",
+      days:[
+        {key:"weekday", name:"工作日", sub:"周一至周五", rows:[
+          {times:["7:10"], dir:"东区 → 西区", n:1},
+          {times:["7:10"], dir:"西区 → 东区", n:2},
+          {times:["8:20","9:20","10:20","11:20","12:20","13:20","14:20","15:20","16:20","17:40"], dir:"", n:1},
+          {times:["18:20"], dir:"东区 → 西区", n:1},
+          {times:["18:20"], dir:"西区 → 东区", n:2},
+          {times:["22:00"], dir:"东区 → 西区", n:2},
+          {times:["22:00"], dir:"西区 → 东区", n:1},
+          {times:["22:30"], dir:"", n:1}
+        ]},
+        {key:"weekend", name:"双休日", sub:"非调休", rows:[
+          {times:["7:20","11:30","13:00","17:00","18:20"], dir:"", n:2},
+          {times:["22:00"], dir:"东区 → 西区", n:2},
+          {times:["22:00"], dir:"西区 → 东区", n:1},
+          {times:["22:30"], dir:"", n:1}
+        ]},
+        {key:"holiday", name:"国家法定节假日", sub:"", rows:[
+          {times:["8:00","11:30","13:00","17:00"], dir:"", n:1}
+        ]},
+        {key:"coach", name:"班车大轿车", sub:"工作日", rows:[
+          {times:[], dir:"停运", n:0}
+        ]}
+      ]
+    },
+    {
+      id:"map", label:"地图", en:"东区 / 西区",
+      date:"基建处", src:"", srcLabel:"", type:"map",
+      note:"两张图出自学校基建处的「东校区现状图」「西校区现状图」。图上建筑名较细，手机上可点开原图放大看。",
+      maps:[
+        {campus:"east", name:"东校区", file:"./assets/map-east.jpg", ratio:"1536 / 2136",
+         addr:"海淀区清华东路 17 号",
+         source:"https://jjc.cau.edu.cn/art/2018/8/21/art_31398_581333.html"},
+        {campus:"west", name:"西校区", file:"./assets/map-west.jpg", ratio:"2000 / 1532",
+         addr:"海淀区圆明园西路 2 号",
+         source:"https://jjc.cau.edu.cn/art/2018/8/21/art_31398_581334.html"}
+      ]
+    }
+  ];
+
+  /* ---------- 工具 ---------- */
+  function toMin(t){ var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function fmtNum(m){
+    m = Math.round(m);
+    if(m >= 1440) return "24:00";
+    var h = Math.floor(m / 60), mm = m % 60;
+    return h + ":" + (mm < 10 ? "0" + mm : mm);
+  }
+  function nowMin(){
+    var d = new Date();
+    return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function telHref(p){ return p.indexOf("627") === 0 || p.indexOf("628") === 0 || p.indexOf("514") === 0 ? "tel:010" + p : "tel:" + p; }
+
+  /* 把每条的时段预处理成分钟区间 */
+  GROUPS.forEach(function(g){
+    if(g.type) return;
+    g.items.forEach(function(it, i){
+      it.id = g.id + "-" + i;
+      it.campusLabel = it.campus === "east" ? "东校区" : "西校区";
+      it.iv = it.segs.map(function(s){ return [toMin(s[1]), toMin(s[2]), s[0]]; });
+    });
+  });
+
+  function hoursText(it){
+    if(it.allDay) return "";
+    return it.segs.map(function(s){
+      return (s[0] ? s[0] + " " : "") + s[1] + "–" + s[2];
+    }).join(" · ");
+  }
+
+  function statusOf(it){
+    var n = nowMin(), iv = it.iv, cur = null, next = null, i;
+    for(i = 0; i < iv.length; i++){
+      if(n >= iv[i][0] && n < iv[i][1]) cur = iv[i];
+    }
+    if(cur){
+      if(cur[0] === 0 && cur[1] >= 1440) return {open:true, text:"24 小时开放"};
+      return {open:true, text:"开放中 · 至 " + fmtNum(cur[1])};
+    }
+    for(i = 0; i < iv.length; i++){
+      if(iv[i][0] > n && (!next || iv[i][0] < next[0])) next = iv[i];
+    }
+    if(next) return {open:false, text:"已关闭 · " + fmtNum(next[0]) + " 开"};
+    return {open:false, text:"今日已结束"};
+  }
+
+  /* ---------- 渲染 ---------- */
+  var chipsEl = document.getElementById("chips");
+  chipsEl.innerHTML = [{id:"all", label:"全部类别"}].concat(GROUPS).map(function(g){
+    return '<button type="button" data-cat="' + g.id + '" aria-pressed="' + (g.id === "all" ? "true" : "false") + '">' + g.label + "</button>";
+  }).join("");
+
+  var mainEl = document.getElementById("main");
+  var html = "";
+
+  GROUPS.forEach(function(g){
+    html += '<section class="grp" id="g-' + g.id + '" data-cat="' + g.id + '">';
+    html += '<div class="grp-head"><h2>' + g.label + "<em>" + g.en + "</em></h2>";
+    html += '<div class="grp-meta">';
+    if(g.type !== "map") html += '<span data-open-count="' + g.id + '"></span>';
+    if(g.type === "bus") html += '<span data-next></span>';
+    if(g.src) html += '<a href="' + g.src + '" target="_blank" rel="noopener">' + g.srcLabel + " " + g.date + " ↗</a>";
+    else html += "<span>" + g.date + "</span>";
+    html += "</div></div>";
+
+    if(g.type === "bus"){
+      g.days.forEach(function(d){
+        html += '<div class="daygroup"><h3>' + d.name + (d.sub ? "<span>" + d.sub + "</span>" : "") + "</h3>";
+        d.rows.forEach(function(r){
+          var off = r.times.length === 0;
+          html += '<div class="busrow' + (off ? " off" : "") + '">';
+          html += '<div class="times">' + (off ? '<em class="offnote">此时段不设班次</em>'
+            : r.times.map(function(t){ return "<i>" + t + "</i>"; }).join("")) + "</div>";
+          html += '<div class="dir">' + (r.dir || "—") + "</div>";
+          html += '<div class="n">' + (off ? "" : r.n + " 辆") + "</div>";
+          html += "</div>";
+        });
+        html += "</div>";
+      });
+    } else if(g.type === "map"){
+      html += '<div class="maptabs" role="group" aria-label="选择校区地图">';
+      g.maps.forEach(function(m, i){
+        html += '<button type="button" data-map="' + m.campus + '" aria-pressed="' + (i === 0) + '">' + m.name + "</button>";
+      });
+      html += "</div>";
+      g.maps.forEach(function(m, i){
+        html += '<div class="mapbox" data-mapbox="' + m.campus + '"' + (i === 0 ? "" : " hidden") + ">";
+        html += '<a href="' + m.file + '" target="_blank" rel="noopener" aria-label="打开' + m.name + "平面图原图\">";
+        html += '<img src="' + m.file + '" alt="中国农业大学' + m.name + '平面图（基建处现状图）" width="' + m.ratio.split(" / ")[0] + '" height="' + m.ratio.split(" / ")[1] + '" loading="' + (i === 0 ? "eager" : "lazy") + '" decoding="async">';
+        html += "</a>";
+        html += '<div class="mapfoot"><span>' + m.addr + "</span>";
+        html += '<span><a href="' + m.source + '" target="_blank" rel="noopener">基建处原图 ↗</a> · 点图看大图</span></div>';
+        html += "</div>";
+      });
+    } else {
+      html += '<div class="axis rg"><span></span><div class="scale">' +
+        ["0","6","12","18","24"].map(function(t, i){
+          return '<span style="left:' + (i * 25) + '%">' + t + "</span>";
+        }).join("") + "</div></div>";
+      html += '<ul class="rows">';
+      g.items.forEach(function(it){
+        var segs = it.iv.map(function(s){
+          return '<span class="sg" style="left:' + (s[0] / 1440 * 100).toFixed(3) + "%;width:" +
+            ((s[1] - s[0]) / 1440 * 100).toFixed(3) + '%"></span>';
+        }).join("");
+        var search = (g.label + g.en + it.name + (it.place || "") + it.phone + it.campusLabel + (it.tag || "")).toLowerCase();
+        html += '<li class="row rg" data-id="' + it.id + '" data-campus="' + it.campus + '" data-search="' + esc(search) + '">';
+        html += '<div class="who"><span class="nm">' + esc(it.name) + (it.place ? '<span class="pl">' + esc(it.place) + "</span>" : "") + "</span>";
+        html += '<a class="tel" href="' + telHref(it.phone) + '">' + it.phone + "</a></div>";
+        html += '<div class="track">' + segs + '<span class="mk" data-mk="' + it.id + '"></span></div>';
+        html += '<div class="hours"><span class="st" data-st="' + it.id + '"></span>';
+        html += '<span class="hrs">' + hoursText(it) + (it.tag ? " · " + it.tag : "") + "</span></div>";
+        html += "</li>";
+      });
+      html += "</ul>";
+    }
+    if(g.note) html += '<p class="grp-note">' + g.note + "</p>";
+    html += "</section>";
+  });
+
+  var emptyEl = document.getElementById("empty");
+  mainEl.insertAdjacentHTML("beforeend", html);
+  mainEl.appendChild(emptyEl);
+
+  /* ---------- 状态刷新 ---------- */
+  var ITEM = {};
+  GROUPS.forEach(function(g){
+    if(g.type) return;
+    g.items.forEach(function(it){ ITEM[it.id] = it; });
+  });
+
+  function busToday(){
+    var dow = new Date().getDay();
+    var key = (dow === 0 || dow === 6) ? "weekend" : "weekday";
+    for(var i = 0; i < GROUPS.length; i++){
+      if(GROUPS[i].id === "bus"){
+        var days = GROUPS[i].days;
+        for(var j = 0; j < days.length; j++) if(days[j].key === key) return days[j];
+      }
+    }
+    return null;
+  }
+
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" +
+      (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
+    document.getElementById("today").textContent = DAYS[d.getDay()];
+
+    var n = nowMin(), pct = (n / 1440 * 100).toFixed(3) + "%";
+
+    document.querySelectorAll("[data-mk]").forEach(function(el){ el.style.left = pct; });
+
+    var counts = {};
+    document.querySelectorAll("[data-st]").forEach(function(el){
+      var it = ITEM[el.getAttribute("data-st")];
+      if(!it) return;
+      var s = statusOf(it);
+      el.textContent = s.text;
+      el.className = "st " + (s.open ? "open" : "closed");
+      var gid = it.id.split("-")[0];
+      counts[gid] = counts[gid] || {open:0, total:0};
+      counts[gid].total++;
+      if(s.open) counts[gid].open++;
+    });
+
+    document.querySelectorAll("[data-open-count]").forEach(function(el){
+      var gid = el.getAttribute("data-open-count"), c = counts[gid];
+      if(!c) return;
+      el.innerHTML = "此刻 <b>" + c.open + "</b> / " + c.total + " 处开放";
+    });
+
+    var nx = document.querySelector("[data-next]");
+    if(nx){
+      var day = busToday(), best = null;
+      if(day){
+        day.rows.forEach(function(r){
+          if(!r.dir) return;
+          r.times.forEach(function(t){
+            var m = toMin(t);
+            if(m > n && (!best || m < best.m)) best = {m:m, dir:r.dir, n:r.n};
+          });
+        });
+      }
+      nx.innerHTML = best
+        ? "下一班 <b>" + fmtNum(best.m) + "</b> " + best.dir + "（" + best.n + " 辆）"
+        : "今日班次已发完";
+    }
+  }
+
+  /* ---------- 筛选 ---------- */
+  var state = {q:"", campus:"all", cat:"all", onlyOpen:false};
+  var hitsEl = document.getElementById("hits");
+
+  function apply(){
+    var q = state.q.trim().toLowerCase();
+    var shown = 0;
+
+    GROUPS.forEach(function(g){
+      var sec = document.getElementById("g-" + g.id);
+      var catOK = state.cat === "all" || state.cat === g.id;
+      var visible = 0;
+
+      if(g.type === "map"){
+        if(catOK && q){
+          var text = g.label + g.maps.map(function(m){ return m.name + m.addr; }).join("");
+          catOK = text.toLowerCase().indexOf(q) !== -1;
+        }
+        sec.hidden = !catOK;
+        if(!sec.hidden) shown += 1;
+        return;
+      }
+
+      if(g.type === "bus"){
+        if(catOK && q){
+          var bt = (g.label + g.en + "东西校区班车时刻表发车" + g.days.map(function(d){
+            return d.name + d.sub + d.rows.map(function(r){ return r.dir + r.times.join(""); }).join("");
+          }).join("")).toLowerCase();
+          catOK = bt.indexOf(q) !== -1;
+        }
+        sec.hidden = !catOK;
+        if(!sec.hidden) shown += 1;
+        return;
+      }
+
+      if(catOK){
+        sec.querySelectorAll(".row").forEach(function(row){
+          var ok = !q || row.getAttribute("data-search").indexOf(q) !== -1;
+          if(ok && state.campus !== "all" && row.getAttribute("data-campus") !== state.campus) ok = false;
+          if(ok && state.onlyOpen && g.id !== "bus"){
+            ok = statusOf(ITEM[row.getAttribute("data-id")]).open;
+          }
+          row.hidden = !ok;
+          if(ok) visible++;
+        });
+      }
+      if(visible) shown += visible;
+      sec.hidden = !catOK || visible === 0;
+    });
+
+    hitsEl.textContent = shown ? shown + " 条" : "";
+    var none = shown === 0;
+    emptyEl.hidden = !none;
+    if(none){
+      document.getElementById("emptyText").textContent =
+        state.onlyOpen ? "此刻这些地方都没开门。关掉「只看此刻开放」，能看到全天所有时段。"
+                       : "没有匹配的地点。换个关键词试试，比如「食堂」「研楼」「6273」。";
+    }
+  }
+
+  document.getElementById("q").addEventListener("input", function(e){
+    state.q = e.target.value;
+    apply();
+  });
+
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.campus = b.getAttribute("data-campus");
+      document.querySelectorAll(".seg button").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      var tab = document.querySelector('[data-map="' + state.campus + '"]');
+      if(tab) tab.click();
+      apply();
+    });
+  });
+
+  chipsEl.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-cat]");
+    if(!b) return;
+    state.cat = b.getAttribute("data-cat");
+    chipsEl.querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    apply();
+  });
+
+  document.getElementById("onlyOpen").addEventListener("change", function(e){
+    state.onlyOpen = e.target.checked;
+    apply();
+  });
+
+  mainEl.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-map]");
+    if(!b) return;
+    var c = b.getAttribute("data-map");
+    b.parentNode.querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    mainEl.querySelectorAll("[data-mapbox]").forEach(function(box){
+      box.hidden = box.getAttribute("data-mapbox") !== c;
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    state = {q:"", campus:"all", cat:"all", onlyOpen:false};
+    document.getElementById("q").value = "";
+    document.getElementById("onlyOpen").checked = false;
+    document.querySelectorAll(".seg button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.getAttribute("data-campus") === "all" ? "true" : "false");
+    });
+    chipsEl.querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.getAttribute("data-cat") === "all" ? "true" : "false");
+    });
+    apply();
+  });
+
+  /* ---------- 启动 ---------- */
+  tick();
+  apply();
+  setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
