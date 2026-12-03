@@ -906,6 +906,21 @@
     }
   }
 
+  /* ================= 外部直达：#g-food / #g-bath / #g-class / #g-bus / #g-map ================= */
+  function jumpToHash(){
+    var id = (location.hash || "").replace("#", "");
+    if(!id) return;
+    var sec = document.getElementById(id);
+    if(!sec || sec.hidden) return;
+    var dock = document.querySelector(".dock");
+    var off = dock ? dock.getBoundingClientRect().height : 0;
+    suppressUntil = Date.now() + 900;
+    setActive(sec.getAttribute("data-sec"));
+    window.scrollTo(0, Math.max(0, sec.getBoundingClientRect().top + window.scrollY - off - 6));
+  }
+  window.addEventListener("load", function(){ setTimeout(jumpToHash, 80); });
+  window.addEventListener("hashchange", jumpToHash);
+
   /* ================= 启动 ================= */
   state.min = nowMin();
   render();
