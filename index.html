@@ -916,7 +916,10 @@
     var off = dock ? dock.getBoundingClientRect().height : 0;
     suppressUntil = Date.now() + 900;
     setActive(sec.getAttribute("data-sec"));
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
     window.scrollTo(0, Math.max(0, sec.getBoundingClientRect().top + window.scrollY - off - 6));
+    root.style.scrollBehavior = prev;
   }
   window.addEventListener("load", function(){ setTimeout(jumpToHash, 80); });
   window.addEventListener("hashchange", jumpToHash);
