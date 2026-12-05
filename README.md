@@ -1,8 +1,8 @@
-# 中国农业大学便捷查询
+# 中国农业大学后勤速查
 
 拖一下时间轴，看两校区哪些食堂、浴室、教学楼在那一刻开着、几点开几点关。时间就一条滑轨，放在顶部工具条里，往下翻的时候一直贴在页面顶端，滑到哪个分区，工具条上对应的类别就亮起来。
 
-在线：<https://wtsswt.github.io/cau-quick-lookup/>
+在线：<https://wtsswt.github.io/cau-logistics-lookup/>
 
 ## 怎么查
 
