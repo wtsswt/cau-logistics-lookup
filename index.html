@@ -20,6 +20,11 @@
     --green:#0F6A43;
     --green-soft:rgba(15,106,67,.10);
     --signal:#CE4A0E;
+    /* 早 / 午 / 晚 / 夜 四色，同色系灰调，浅底上都能看清 */
+    --meal-1:#2E7D4F;
+    --meal-2:#9A6A16;
+    --meal-3:#34597F;
+    --meal-4:#56477A;
     --col1:minmax(9.5rem,14rem);
     --gap:clamp(.65rem,1.8vw,1.4rem);
     --dockH:88px;
@@ -191,8 +196,17 @@
 
   /* 时间尺 */
   .rg{display:grid;grid-template-columns:var(--col1) minmax(0,1fr);gap:var(--gap)}
-  .axis{padding:.5rem 0 0}
+  .axis{padding:.5rem 0 0;align-items:end}
   .axis .scale{position:relative;height:14px}
+
+  /* 早/午/晚/夜 图例与配色 */
+  .meal-legend{display:flex;flex-wrap:wrap;gap:.1rem .75rem;align-items:center;font-size:11px;color:var(--ink-3)}
+  .meal-legend b{font-weight:400;display:inline-flex;align-items:center;gap:.3em}
+  .meal-legend i{display:block;width:9px;height:9px;border-radius:1px}
+  .sw-早{background:var(--meal-1)}
+  .sw-午{background:var(--meal-2)}
+  .sw-晚{background:var(--meal-3)}
+  .sw-夜{background:var(--meal-4)}
   .axis .scale span{
     position:absolute;top:0;font-family:var(--mono);font-size:10px;color:var(--mute);
     transform:translateX(-50%);
@@ -221,7 +235,7 @@
   .tel:hover{color:var(--green)}
 
   .track{
-    position:relative;height:16px;border-radius:2px;
+    position:relative;height:20px;border-radius:2px;
     background-color:#E8EBDC;
     background-image:
       repeating-linear-gradient(to right, rgba(23,26,16,.13) 0 1px, transparent 1px 100%),
@@ -229,10 +243,24 @@
     background-size:calc(100%/24) 100%, 25% 100%;
     box-shadow:inset 0 0 0 1px rgba(23,26,16,.05);
   }
-  .track .sg{position:absolute;top:3px;bottom:3px;border-radius:1px;background:var(--green)}
+  /* 单层占满；两段重叠时上下分道，重叠处不会糊成一块 */
+  .track .sg{position:absolute;border-radius:1px}
+  .track .sg.l0{top:3px;bottom:3px}
+  .track .sg.l1{top:3px;height:6px}
+  .track .sg.l2{bottom:3px;height:6px}
+  .sg[data-meal="早"]{background:var(--meal-1)}
+  .sg[data-meal="午"]{background:var(--meal-2)}
+  .sg[data-meal="晚"]{background:var(--meal-3)}
+  .sg[data-meal="夜"]{background:var(--meal-4)}
+  .sg[data-meal=""]{background:var(--green)}
   .track .mk{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--signal);opacity:.85}
 
   .hrs{font-family:var(--mono);font-size:clamp(11px,1.25vw,12px);color:var(--ink-2);line-height:1.5;min-width:0;overflow-wrap:anywhere}
+  .hrs .mdot{display:inline-block;width:6px;height:6px;border-radius:1px;margin-right:.32em;vertical-align:.04em}
+  .hrs .mdot[data-meal="早"]{background:var(--meal-1)}
+  .hrs .mdot[data-meal="午"]{background:var(--meal-2)}
+  .hrs .mdot[data-meal="晚"]{background:var(--meal-3)}
+  .hrs .mdot[data-meal="夜"]{background:var(--meal-4)}
   .hrs .tg{font-family:var(--sans);font-size:11.5px;color:var(--ink-3)}
   .st{
     display:inline-flex;align-items:center;gap:.38em;
@@ -320,7 +348,9 @@
     :root{--col1:minmax(0,1fr)}
     .rg{grid-template-columns:minmax(0,1fr);gap:.3rem}
     .row{grid-template-areas:"who" "track" "hours";gap:.35rem}
-    .axis{display:none}
+    .axis{display:flex;padding-top:.35rem}
+    .axis .scale{display:none}
+    .meal-legend{width:100%;font-size:10.5px;gap:.05rem .6rem}
     .sec-meta{margin-left:0;width:100%}
   }
   @media (max-width:600px){
@@ -355,7 +385,7 @@
       <span class="stamp" id="stamp">—</span>
     </div>
     <h1>校园里，<span>几点开、哪儿开</span></h1>
-    <p class="lede">拖一下时间轴，看食堂、浴室、教学楼在那一刻是否开着、几点开几点关；再往下是东西校区间班车与平面图。</p>
+    <p class="lede">拖一下时间轴，看食堂、浴室、教学楼在那一刻是否开着、几点开几点关；餐饮的轨道按早、午、晚、夜分色，重叠时段上下分开。再往下是东西校区间班车与平面图。</p>
   </div>
 
   <section class="dock" aria-label="查询条件">
@@ -433,8 +463,8 @@
 
 <footer class="wrap">
   <p>数据取自中国农业大学后勤与基建处的公开通知：餐饮服务信息 2026.4.7、浴室与教室开放时间 2026.8.27、班车运行时刻表 2026.8.29。页面只做整理排版，不联网抓取，实际时间与班次以现场公告、站牌和后勤通知为准。</p>
-  <p>食堂、浴室、教学楼每天时段相同，没有日期之分；只有班车分工作日、双休日与法定节假日几套时刻表，班车区里逐套列出并标出今天用哪套。调休与临时调整以学校通知为准。监督与咨询：饮食服务 62732964 / 62737730 · 东区浴室 62737894 · 西区浴室 62732385 · 东区班车 62738202。洗浴预约在微信小程序「农大e卡」→ 个人中心 → 用水服务。</p>
-  <p class="colophon"><span>整理 · 2026.11 · 仅供校内同学参考</span><span class="sig">© 2026 swt · AI 辅助生成</span></p>
+  <p>食堂、浴室、教学楼每天时段相同，没有日期之分；只有班车分工作日、双休日与法定节假日几套时刻表，班车区里逐套列出并标出今天用哪套。调休与临时调整以学校通知为准。监督与咨询：饮食服务 62732964 / 62737730 / 62736872 / 62732940 · 东区浴室 62737894 · 西区浴室 62732385 · 车队调度 62736253。洗浴预约在微信小程序「农大e卡」→ 个人中心 → 用水服务。</p>
+  <p class="colophon"><span>整理 · 2026.12 · 仅供校内同学参考</span><span class="sig">© 2026 swt · AI 辅助生成</span></p>
 </footer>
 
 <script>
@@ -448,7 +478,7 @@
     {
       id:"food", label:"餐饮", en:"各食堂营业时间",
       date:"2026.4.7", src:"./assets/src-food.jpg", srcLabel:"后勤原表",
-      note:"各食堂按上表时段营业；标注「夜宵餐车供应」的时段由餐车出摊，位置以现场为准。颐三食堂分快餐部与中餐部两处，时间不同。",
+      note:"颜色照原表的四列：早、午、晚、夜。原表「早餐」「午餐」列里的时段就按原表记，不改成通用叫法。标注「夜宵餐车供应」的时段由餐车出摊，位置以现场为准。颐三食堂分快餐部与中餐部两处，时间不同；公寓二食堂的晚餐与夜宵有半小时重叠，轨道上分上下两条画。",
       items:[
         {campus:"east", name:"公寓一食堂", place:"公主楼一楼", phone:"62737374", tag:"夜宵餐车供应",
          segs:[["早","6:30","10:30"],["午","10:30","13:00"],["晚","16:30","19:00"],["夜","19:00","22:00"]]},
@@ -520,7 +550,7 @@
     {
       id:"bus", label:"班车", en:"东西校区往返",
       date:"2026.8.29", src:"./assets/src-bus.png", srcLabel:"后勤原表", type:"bus",
-      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向。「下一班」只按今天那张表推算，原表未标方向的班次照常计入、只是不显示方向；节假日、调休与临时调整以实际发车为准。",
+      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向；原表未标方向的那几个时刻，按东西双向都有车理解。「下一班」只按今天那张表推算，同一时刻东西向都发车时标为「双向」；节假日、调休与临时调整以实际发车为准。",
       days:[
         {key:"weekday", name:"工作日", sub:"周一至周五", rows:[
           {times:["7:10"], dir:"东区 → 西区", n:1},
@@ -578,8 +608,21 @@
   function hoursText(it){
     if(it.allDay) return "";
     return it.segs.map(function(s){
-      return (s[0] ? s[0] + " " : "") + s[1] + "–" + s[2];
+      return (s[0] ? '<i class="mdot" data-meal="' + s[0] + '"></i>' + s[0] + " " : "") + s[1] + "–" + s[2];
     }).join(" · ");
+  }
+
+  /* 把一条的几个时段排到同一条轨上：重叠的自动上下分道 */
+  function laneOf(raw){
+    var sorted = raw.slice().sort(function(a, b){ return a.s - b.s || a.e - b.e; });
+    var end = [-1, -1], maxLane = 0;
+    sorted.forEach(function(o){
+      var l = (o.s >= end[0]) ? 0 : ((o.s >= end[1]) ? 1 : 0);
+      o.lane = l;
+      if(o.e > end[l]) end[l] = o.e;
+      if(l > maxLane) maxLane = l;
+    });
+    return {list:sorted, maxLane:maxLane};
   }
 
   /* 某条在指定分钟的状态 */
@@ -610,6 +653,23 @@
 
   /* ================= 分区骨架 ================= */
   var listsEl = document.getElementById("lists");
+
+  /* 时刻尺：左列放图例，右列是 0—24 刻度，和下方每行的轨道同宽对齐 */
+  function axisHTML(g){
+    var legend = "";
+    if(g.id === "food"){
+      var names = {"早":"早餐", "午":"午餐", "晚":"晚餐", "夜":"夜宵"};
+      legend = '<div class="meal-legend">' +
+        ["早", "午", "晚", "夜"].map(function(k){
+          return '<b><i class="sw-' + k + '"></i>' + names[k] + "</b>";
+        }).join("") + "</div>";
+    }
+    var ticks = [0, 6, 12, 18, 24].map(function(h){
+      return '<span style="left:' + (h / 24 * 100) + '%">' + h + "</span>";
+    }).join("");
+    return '<div class="axis rg">' + legend + '<div class="scale">' + ticks + "</div></div>";
+  }
+
   var skeleton = "";
   DATA.forEach(function(g){
     skeleton += '<section class="sec wrap" id="g-' + g.id + '" data-sec="' + g.id + '">';
@@ -620,7 +680,7 @@
     else skeleton += "<span>" + g.date + "</span>";
     skeleton += "</div></div>";
     if(g.type === "bus") skeleton += "<div data-bus-body></div>";
-    else skeleton += '<div data-axis></div><ul class="rows" data-rows="' + g.id + '"></ul>';
+    else skeleton += axisHTML(g) + '<ul class="rows" data-rows="' + g.id + '"></ul>';
     if(g.note) skeleton += '<p class="sec-note">' + g.note + "</p>";
     skeleton += "</section>";
   });
@@ -639,9 +699,13 @@
       if(s.open) open++;
       shown++;
 
-      var segs = it.iv.map(function(iv){
-        return '<span class="sg" style="left:' + (iv[0] / 1440 * 100).toFixed(3) + "%;width:" +
-          ((iv[1] - iv[0]) / 1440 * 100).toFixed(3) + '%"></span>';
+      var lanes = laneOf(it.segs.map(function(sg){
+        return {k:sg[0], s:toMin(sg[1]), e:toMin(sg[2])};
+      }));
+      var segs = lanes.list.map(function(o){
+        var cls = lanes.maxLane === 0 ? "l0" : (o.lane === 0 ? "l1" : "l2");
+        return '<span class="sg ' + cls + '" data-meal="' + o.k + '" style="left:' +
+          (o.s / 1440 * 100).toFixed(3) + "%;width:" + ((o.e - o.s) / 1440 * 100).toFixed(3) + '%"></span>';
       }).join("");
 
       html += '<li class="row rg' + (s.open ? "" : " is-off") + '" data-campus="' + it.campus + '">';
@@ -670,11 +734,19 @@
     });
 
     if(activeDay){
+      /* 同一时刻可能东西向各有车，合并成一条，方向都记下来 */
+      var pool = {};
       activeDay.rows.forEach(function(r){
         r.times.forEach(function(t){
           var m = toMin(t);
-          if(m > state.min && (!next || m < next.m)) next = {m:m, dir:r.dir, n:r.n};
+          if(m <= state.min) return;
+          if(!pool[m]) pool[m] = {m:m, dirs:[], n:0};
+          if(r.dir && pool[m].dirs.indexOf(r.dir) < 0) pool[m].dirs.push(r.dir);
+          if(r.n > pool[m].n) pool[m].n = r.n;
         });
+      });
+      Object.keys(pool).forEach(function(k){
+        if(!next || pool[k].m < next.m) next = pool[k];
       });
     }
 
@@ -710,7 +782,7 @@
       var keyName = activeKey === "weekday" ? "今天按工作日表发车" : "今天按双休日表发车";
       meta.innerHTML = "<span>" + keyName + "</span><span>" +
         (next
-          ? "下一班 <b>" + fmt(next.m) + "</b>" + (next.dir ? " " + next.dir : "（方向未标注）")
+          ? "下一班 <b>" + fmt(next.m) + "</b> " + (next.dirs.length === 0 ? "（方向未标注）" : (next.dirs.length > 1 ? "双向" : next.dirs[0]))
           : "今天班次已发完") + "</span>";
     }
   }
