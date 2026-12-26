@@ -372,6 +372,15 @@
     html{scroll-behavior:auto}
     *{transition:none !important;animation:none !important}
   }
+.options{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.options label{display:flex;align-items:center;gap:5px;min-height:44px}
+.options button,.sec-meta select{min-height:44px;background:transparent;border:1px solid #8da695;border-radius:9px;padding:0 10px;color:inherit;cursor:pointer}
+.options button{margin-left:auto}
+.mk{left:var(--minute)}
+.row[hidden],.empty .axis{display:none}
+.empty .rows:after{content:"所选时刻暂无开放地点";font-size:14px}
+.times .departing{font-weight:bold;text-decoration:underline}
+@media(max-width:920px){.seg button,.nav a,.nowbtn,.tslot,.rail{min-height:44px}}
 </style>
 </head>
 <body id="top">
@@ -385,7 +394,7 @@
       <span class="stamp" id="stamp">—</span>
     </div>
     <h1>校园里，<span>几点开、哪儿开</span></h1>
-    <p class="lede">拖一下时间轴，看食堂、浴室、教学楼在那一刻是否开着、几点开几点关；餐饮的轨道按早、午、晚、夜分色，重叠时段上下分开。再往下是东西校区间班车与平面图。</p>
+    <p class="lede">按北京时间查询。拖一下时间轴，看食堂、浴室、教学楼在那一刻是否开着、几点开几点关；餐饮的轨道按早、午、晚、夜分色，重叠时段上下分开。再往下是东西校区间班车与平面图。</p>
   </div>
 
   <section class="dock" aria-label="查询条件">
@@ -427,6 +436,11 @@
     </div>
   </section>
 
+  <div class="wrap options">
+    <label><input type="checkbox" id="openOnly"> 只看开放地点</label>
+    <span id="count" role="status"></span>
+    <button type="button" id="share">复制查询链接</button>
+  </div>
   <div id="lists"></div>
 
   <section class="sec wrap" id="g-map" data-sec="map">
@@ -463,7 +477,7 @@
 
 <footer class="wrap">
   <p>数据取自中国农业大学后勤与基建处的公开通知：餐饮服务信息 2026.4.7、浴室与教室开放时间 2026.8.27、班车运行时刻表 2026.8.29。页面只做整理排版，不联网抓取，实际时间与班次以现场公告、站牌和后勤通知为准。</p>
-  <p>食堂、浴室、教学楼每天时段相同，没有日期之分；只有班车分工作日、双休日与法定节假日几套时刻表，班车区里逐套列出并标出今天用哪套。调休与临时调整以学校通知为准。监督与咨询：饮食服务 62732964 / 62737730 / 62736872 / 62732940 · 东区浴室 62737894 · 西区浴室 62732385 · 车队调度 62736253。洗浴预约在微信小程序「农大e卡」→ 个人中心 → 用水服务。</p>
+  <p>食堂、浴室、教学楼每天时段相同，没有日期之分；只有班车分工作日、双休日与法定节假日几套时刻表，班车区里逐套列出并按星期推算常规班表，可手选。调休与临时调整以学校通知为准。监督与咨询：饮食服务 62732964 / 62737730 / 62736872 / 62732940 · 东区浴室 62737894 · 西区浴室 62732385 · 车队调度 62736253。洗浴预约在微信小程序「农大e卡」→ 个人中心 → 用水服务。</p>
   <p class="colophon"><span>整理 · 2026.12 · 仅供校内同学参考</span><span class="sig">© 2026 swt · AI 辅助生成</span></p>
 </footer>
 
@@ -550,7 +564,7 @@
     {
       id:"bus", label:"班车", en:"东西校区往返",
       date:"2026.8.29", src:"./assets/src-bus.png", srcLabel:"后勤原表", type:"bus",
-      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。表中「—」表示原表未标注方向；原表未标方向的那几个时刻，按东西双向都有车理解。「下一班」只按今天那张表推算，同一时刻东西向都发车时标为「双向」；节假日、调休与临时调整以实际发车为准。",
+      note:"发车地点：东区在民主楼北侧，西区在颐园广场西侧；乘车须带工作证或校园卡等有效证件。未标方向的班次请现场确认。「下一班」按所选班车表推算，同一时刻东西向都发车时标为「双向」；节假日、调休与临时调整以实际发车为准。",
       days:[
         {key:"weekday", name:"工作日", sub:"周一至周五", rows:[
           {times:["7:10"], dir:"东区 → 西区", n:1},
@@ -584,9 +598,11 @@
     m = Math.round(m);
     if(m >= 1440) return "24:00";
     var h = Math.floor(m / 60), mm = m % 60;
-    return h + ":" + (mm < 10 ? "0" + mm : mm);
+    return String(h).padStart(2,"0") + ":" + (mm < 10 ? "0" + mm : mm);
   }
-  function nowMin(){ var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  // 以北京民用时间统一日期、星期和分钟，避免设备时区参与计算。
+  function beijingNow(){ return new Date(Date.now() + 8 * 3600000); }
+  function nowMin(){ const d = beijingNow(); return d.getUTCHours()*60+d.getUTCMinutes(); }
   function esc(s){
     return String(s).replace(/[&<>"]/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
@@ -601,7 +617,14 @@
     g.items.forEach(function(it, i){
       it.id = g.id + "-" + i;
       it.campusLabel = it.campus === "east" ? "东校区" : "西校区";
-      it.iv = it.segs.map(function(s){ return [toMin(s[1]), toMin(s[2])]; });
+      // 收拢相接或重叠的区间，只用于状态判断，原始餐次单独绘制。
+      it.iv = [];
+      const times = it.segs.map(s => [toMin(s[1]), toMin(s[2])]).sort((a,b)=>a[0]-b[0]);
+      for(const interval of times){
+        const last = it.iv[it.iv.length-1];
+        if(last && interval[0] <= last[1]) last[1] = Math.max(last[1],interval[1]);
+        else it.iv.push(interval);
+      }
     });
   });
 
@@ -632,7 +655,7 @@
       if(m >= it.iv[i][0] && m < it.iv[i][1]) cur = it.iv[i];
     }
     if(cur){
-      if(cur[1] >= 1440) return {open:true, text:"24 小时"};
+      if(cur[0]===0 && cur[1] >= 1440) return {open:true, text:"24 小时"};
       return {open:true, text:"开放 · 至 " + fmt(cur[1])};
     }
     for(i = 0; i < it.iv.length; i++){
@@ -645,9 +668,9 @@
   /* ================= 状态 ================= */
   var state = { min: nowMin(), followNow: true, campus: "all" };
 
-  /* 今天套用哪张班车表（法定节假日、调休无法判断，页面只标出「工作日 / 双休日」两套，其余照原表列出） */
+  /* 仅推算常规班表，节假日与调休由用户选择。 */
   function busKeyOf(){
-    var dow = new Date().getDay();
+    var dow = beijingNow().getUTCDay();
     return (dow === 0 || dow === 6) ? "weekend" : "weekday";
   }
 
@@ -686,18 +709,54 @@
   });
   listsEl.innerHTML = skeleton;
 
+  const busSelect = document.createElement("select");
+  busSelect.setAttribute("aria-label","选择常规班车表");
+  busSelect.innerHTML = '<option value="">按星期推算</option><option value="weekday">工作日</option><option value="weekend">双休日</option><option value="holiday">法定节假日</option>';
+  document.querySelector("[data-bus-meta]").before(busSelect);
+  const openOnly = document.getElementById("openOnly");
+  busSelect.onchange = openOnly.onchange = render;
+  document.getElementById("share").onclick = async function(){
+    const url = new URL(location.href);
+    url.search = "";
+    if(!state.followNow) url.searchParams.set("t",fmt(state.min));
+    if(state.campus!=="all") url.searchParams.set("campus",state.campus);
+    if(openOnly.checked) url.searchParams.set("open","1");
+    if(busSelect.value) url.searchParams.set("bus",busSelect.value);
+    try{
+      await navigator.clipboard.writeText(url.href);
+      this.textContent = "已复制";
+      setTimeout(()=>this.textContent="复制查询链接",1600);
+    }catch{ prompt("复制查询链接",url.href); }
+  };
   var SECTION = {};
   DATA.forEach(function(g){ SECTION[g.id] = g; });
 
   function renderList(g){
     var ul = document.querySelector('[data-rows="' + g.id + '"]');
-    var html = "", shown = 0, open = 0;
+    if(ul.dataset.campus !== state.campus){
+      ul.dataset.campus = state.campus;
+      ul.items = g.items.filter(it => state.campus==="all" || it.campus===state.campus);
+      ul.innerHTML = ul.items.map(rowHTML).join("");
+    }
+    let open = 0;
+    ul.items.forEach((it,i)=>{
+      const row = ul.children[i], status = statusOf(it,state.min);
+      const label = row.querySelector(".st");
+      if(status.open) open++;
+      row.hidden = openOnly.checked && !status.open;
+      row.classList.toggle("is-off",!status.open);
+      if(label.textContent!==status.text){
+        label.textContent = status.text;
+        label.className = "st " + (status.open ? "open" : "closed");
+      }
+    });
+    const empty = openOnly.checked && !open;
+    ul.closest(".sec").classList.toggle("empty",empty);
+    return {shown:ul.items.length,open};
+  }
 
-    g.items.forEach(function(it){
-      if(state.campus !== "all" && it.campus !== state.campus) return;
-      var s = statusOf(it, state.min);
-      if(s.open) open++;
-      shown++;
+  function rowHTML(it){
+      var html = "";
 
       var lanes = laneOf(it.segs.map(function(sg){
         return {k:sg[0], s:toMin(sg[1]), e:toMin(sg[2])};
@@ -708,25 +767,25 @@
           (o.s / 1440 * 100).toFixed(3) + "%;width:" + ((o.e - o.s) / 1440 * 100).toFixed(3) + '%"></span>';
       }).join("");
 
-      html += '<li class="row rg' + (s.open ? "" : " is-off") + '" data-campus="' + it.campus + '">';
+      html += '<li class="row rg" data-campus="' + it.campus + '">';
       html += '<div class="who"><span class="nm">' + esc(it.name) +
               (it.place ? '<span class="pl">' + esc(it.place) + "</span>" : "") + "</span>";
       html += '<a class="tel" href="' + telHref(it.phone) + '">' + it.phone + "</a></div>";
-      html += '<div class="track">' + segs + '<span class="mk" style="left:' + (state.min / 1440 * 100).toFixed(3) + '%"></span></div>';
-      html += '<div class="hours"><span class="st ' + (s.open ? "open" : "closed") + '">' + s.text + "</span>";
+      html += '<div class="track">' + segs + '<span class="mk"></span></div>';
+      html += '<div class="hours"><span class="st"></span>';
       html += '<span class="hrs">' + hoursText(it) + (it.tag ? ' <span class="tg">· ' + it.tag + "</span>" : "") + "</span></div>";
-      html += "</li>";
-    });
-
-    ul.innerHTML = html;
-    return {shown:shown, open:open};
+      return html + "</li>";
   }
 
   /* ================= 渲染：班车 ================= */
   function renderBus(){
     var g = SECTION.bus;
     var body = document.querySelector("[data-bus-body]");
-    var activeKey = busKeyOf();
+    var activeKey = busSelect.value || busKeyOf();
+    const cacheKey = activeKey + ":" + state.min + ":" + busSelect.value;
+    if(body.dataset.key === cacheKey) return;
+    body.dataset.key = cacheKey;
+    let departing = false;
     var html = "", next = null, activeDay = null;
 
     g.days.forEach(function(d){
@@ -739,6 +798,7 @@
       activeDay.rows.forEach(function(r){
         r.times.forEach(function(t){
           var m = toMin(t);
+          if(m === state.min) departing = true;
           if(m <= state.min) return;
           if(!pool[m]) pool[m] = {m:m, dirs:[], n:0};
           if(r.dir && pool[m].dirs.indexOf(r.dir) < 0) pool[m].dirs.push(r.dir);
@@ -759,19 +819,20 @@
           ? '<em class="offnote">此时段不设班次</em>'
           : r.times.map(function(t){
               var cls = "";
+              if(isActive && toMin(t) === state.min) cls = "next departing";
               if(isActive && toMin(t) < state.min) cls = "past";
               if(isActive && next && toMin(t) === next.m) cls = "next";
               return '<i class="' + cls + '">' + t + "</i>";
             }).join("");
         rowsHtml += '<div class="busrow' + (off ? " off" : "") + '">';
-        rowsHtml += '<div class="dir">' + (r.dir || "—") + "</div>";
+        rowsHtml += '<div class="dir">' + (r.dir || "方向未标注") + "</div>";
         rowsHtml += '<div class="times">' + times + "</div>";
         rowsHtml += '<div class="n">' + (off ? "" : r.n + " 辆") + "</div>";
         rowsHtml += "</div>";
       });
       html += '<div class="daygroup' + (isActive ? " is-active" : "") + '">';
       html += "<h3>" + d.name + (d.sub ? "<span>" + d.sub + "</span>" : "") +
-              (isActive ? '<span class="here">今天</span>' : "") + "</h3>";
+              (isActive ? '<span class="here">所选</span>' : "") + "</h3>";
       html += rowsHtml + "</div>";
     });
 
@@ -779,11 +840,12 @@
 
     var meta = document.querySelector("[data-bus-meta]");
     if(meta){
-      var keyName = activeKey === "weekday" ? "今天按工作日表发车" : "今天按双休日表发车";
+      var keyName = (busSelect.value ? "手选" : "按星期推算 · ") + activeDay.name + "表";
+      if(departing) keyName += " · " + fmt(state.min) + " 发车";
       meta.innerHTML = "<span>" + keyName + "</span><span>" +
         (next
           ? "下一班 <b>" + fmt(next.m) + "</b> " + (next.dirs.length === 0 ? "（方向未标注）" : (next.dirs.length > 1 ? "双向" : next.dirs[0]))
-          : "今天班次已发完") + "</span>";
+          : "所选时刻后无班次") + "</span>";
     }
   }
 
@@ -809,10 +871,15 @@
   var navLinks = [].slice.call(navEl.querySelectorAll("a"));
 
   function render(){
-    DATA.forEach(function(g){
-      if(g.type === "bus") return;
-      renderList(g);
-    });
+    let open=0, shown=0;
+    listsEl.style.setProperty("--minute",state.min/14.4+"%");
+    for(const g of DATA){
+      if(g.type==="bus") continue;
+      const counts=renderList(g);
+      open+=counts.open;
+      shown+=counts.shown;
+    }
+    document.getElementById("count").textContent = open + " / " + shown + " 开放";
     renderBus();
     renderMarker();
 
@@ -969,13 +1036,13 @@
 
   /* ================= 日期戳 ================= */
   function tickClock(){
-    var d = new Date();
+    var d = beijingNow();
     document.getElementById("stamp").textContent =
-      (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 " + DAYS[d.getDay()];
+      (d.getUTCMonth() + 1) + " 月 " + d.getUTCDate() + " 日 " + DAYS[d.getUTCDay()];
     if(state.followNow){
       state.min = nowMin();
-      render();
     }
+    render();
   }
 
   /* ================= 外部直达：#g-food / #g-bath / #g-class / #g-bus / #g-map ================= */
@@ -997,8 +1064,16 @@
   window.addEventListener("hashchange", jumpToHash);
 
   /* ================= 启动 ================= */
-  state.min = nowMin();
-  render();
+  const params = new URLSearchParams(location.search);
+  if(/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(params.get("t"))){
+    state.min = toMin(params.get("t"));
+    state.followNow = false;
+  }
+  openOnly.checked = params.get("open")==="1";
+  busSelect.value = params.get("bus") || "";
+  const campus = params.get("campus");
+  if(["east","west"].includes(campus)) document.querySelector('.seg [data-campus="'+campus+'"]').click();
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) tickClock(); });
   setActive("food");
   syncDock();
   tickClock();
