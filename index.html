@@ -378,7 +378,7 @@
 .options button{margin-left:auto}
 .mk{left:var(--minute)}
 .row[hidden],.empty .axis{display:none}
-.empty .rows:after{content:"所选时刻暂无开放地点";font-size:14px}
+.empty .rows:after{content:attr(data-next);font-size:14px}
 .times .departing{font-weight:bold;text-decoration:underline}
 @media(max-width:920px){.seg button,.nav a,.nowbtn,.tslot,.rail{min-height:44px}}
 </style>
@@ -439,6 +439,7 @@
   <div class="wrap options">
     <label><input type="checkbox" id="openOnly"> 只看开放地点</label>
     <span id="count" role="status"></span>
+    <button type="button" id="showAll" hidden>显示全部地点</button>
     <button type="button" id="share">复制查询链接</button>
   </div>
   <div id="lists"></div>
@@ -714,6 +715,12 @@
   busSelect.innerHTML = '<option value="">按星期推算</option><option value="weekday">工作日</option><option value="weekend">双休日</option><option value="holiday">法定节假日</option>';
   document.querySelector("[data-bus-meta]").before(busSelect);
   const openOnly = document.getElementById("openOnly");
+  const showAll = document.getElementById("showAll");
+  showAll.onclick = () => {
+    openOnly.checked = false;
+    openOnly.focus();
+    render();
+  };
   busSelect.onchange = openOnly.onchange = render;
   document.getElementById("share").onclick = async function(){
     const url = new URL(location.href);
@@ -752,6 +759,19 @@
     });
     const empty = openOnly.checked && !open;
     ul.closest(".sec").classList.toggle("empty",empty);
+    if (empty) {
+      let next = Infinity, names = [];
+      for (const item of ul.items) {
+        for (const [start] of item.iv) {
+          const at = start > state.min ? start : start + 1440;
+          if (at < next) { next = at; names = []; }
+          if (at === next) names.push(item.name);
+        }
+      }
+      ul.dataset.next = names.length
+        ? (next >= 1440 ? "明日 " : "") + fmt(next % 1440) + " 最早开放 · " + names.join("、")
+        : "当前校区暂无地点";
+    }
     return {shown:ul.items.length,open};
   }
 
@@ -871,6 +891,7 @@
   var navLinks = [].slice.call(navEl.querySelectorAll("a"));
 
   function render(){
+    showAll.hidden = !openOnly.checked;
     let open=0, shown=0;
     listsEl.style.setProperty("--minute",state.min/14.4+"%");
     for(const g of DATA){
@@ -926,6 +947,7 @@
   /* 滑轨：点击 / 拖动改时间 */
   var rail = document.getElementById("rail");
   var dragging = false;
+  let dragFrame = 0;
 
   function minFromEvent(e){
     var r = rail.getBoundingClientRect();
@@ -939,7 +961,15 @@
     try { rail.setPointerCapture(e.pointerId); } catch(err){}
   });
   rail.addEventListener("pointermove", function(e){
-    if(dragging) setMin(minFromEvent(e));
+    if(!dragging) return;
+    const minute = Math.min(1439, minFromEvent(e));
+    if (minute === state.min) return;
+    state.min = minute;
+    state.followNow = false;
+    if (!dragFrame) dragFrame = requestAnimationFrame(() => {
+      dragFrame = 0;
+      render();
+    });
   });
   window.addEventListener("pointerup", function(){ dragging = false; });
   window.addEventListener("pointercancel", function(){ dragging = false; });
