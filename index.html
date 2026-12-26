@@ -486,10 +486,10 @@
 (function(){
   "use strict";
 
-  var DAYS = ["周日","周一","周二","周三","周四","周五","周六"];
+  const DAYS = ["周日","周一","周二","周三","周四","周五","周六"];
 
   /* ================= 数据：照 2026 年四份后勤通知逐行录入 ================= */
-  var DATA = [
+  const DATA = [
     {
       id:"food", label:"餐饮", en:"各食堂营业时间",
       date:"2026.4.7", src:"./assets/src-food.jpg", srcLabel:"后勤原表",
@@ -594,16 +594,16 @@
   ];
 
   /* ================= 工具 ================= */
-  function toMin(t){ var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function toMin(t){ const p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
   function fmt(m){
     m = Math.round(m);
     if(m >= 1440) return "24:00";
-    var h = Math.floor(m / 60), mm = m % 60;
+    const h = Math.floor(m / 60), mm = m % 60;
     return String(h).padStart(2,"0") + ":" + (mm < 10 ? "0" + mm : mm);
   }
   // 以北京民用时间统一日期、星期和分钟，避免设备时区参与计算。
   function beijingNow(){ return new Date(Date.now() + 8 * 3600000); }
-  function nowMin(){ const d = beijingNow(); return d.getUTCHours()*60+d.getUTCMinutes(); }
+  function nowMin(d = beijingNow()){ return d.getUTCHours()*60+d.getUTCMinutes(); }
   function esc(s){
     return String(s).replace(/[&<>"]/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
@@ -638,10 +638,11 @@
 
   /* 把一条的几个时段排到同一条轨上：重叠的自动上下分道 */
   function laneOf(raw){
-    var sorted = raw.slice().sort(function(a, b){ return a.s - b.s || a.e - b.e; });
-    var end = [-1, -1], maxLane = 0;
+    const sorted = raw.slice().sort(function(a, b){ return a.s - b.s || a.e - b.e; });
+    const end = [-1, -1];
+    let maxLane = 0;
     sorted.forEach(function(o){
-      var l = (o.s >= end[0]) ? 0 : ((o.s >= end[1]) ? 1 : 0);
+      const l = (o.s >= end[0]) ? 0 : ((o.s >= end[1]) ? 1 : 0);
       o.lane = l;
       if(o.e > end[l]) end[l] = o.e;
       if(l > maxLane) maxLane = l;
@@ -651,7 +652,7 @@
 
   /* 某条在指定分钟的状态 */
   function statusOf(it, m){
-    var i, cur = null, next = null;
+    let i, cur = null, next = null;
     for(i = 0; i < it.iv.length; i++){
       if(m >= it.iv[i][0] && m < it.iv[i][1]) cur = it.iv[i];
     }
@@ -667,34 +668,34 @@
   }
 
   /* ================= 状态 ================= */
-  var state = { min: nowMin(), followNow: true, campus: "all" };
+  const state = { min: nowMin(), followNow: true, campus: "all" };
 
   /* 仅推算常规班表，节假日与调休由用户选择。 */
-  function busKeyOf(){
-    var dow = beijingNow().getUTCDay();
+  function busKeyOf(now){
+    const dow = now.getUTCDay();
     return (dow === 0 || dow === 6) ? "weekend" : "weekday";
   }
 
   /* ================= 分区骨架 ================= */
-  var listsEl = document.getElementById("lists");
+  const listsEl = document.getElementById("lists");
 
   /* 时刻尺：左列放图例，右列是 0—24 刻度，和下方每行的轨道同宽对齐 */
   function axisHTML(g){
-    var legend = "";
+    let legend = "";
     if(g.id === "food"){
-      var names = {"早":"早餐", "午":"午餐", "晚":"晚餐", "夜":"夜宵"};
+      const names = {"早":"早餐", "午":"午餐", "晚":"晚餐", "夜":"夜宵"};
       legend = '<div class="meal-legend">' +
         ["早", "午", "晚", "夜"].map(function(k){
           return '<b><i class="sw-' + k + '"></i>' + names[k] + "</b>";
         }).join("") + "</div>";
     }
-    var ticks = [0, 6, 12, 18, 24].map(function(h){
+    const ticks = [0, 6, 12, 18, 24].map(function(h){
       return '<span style="left:' + (h / 24 * 100) + '%">' + h + "</span>";
     }).join("");
     return '<div class="axis rg">' + legend + '<div class="scale">' + ticks + "</div></div>";
   }
 
-  var skeleton = "";
+  let skeleton = "";
   DATA.forEach(function(g){
     skeleton += '<section class="sec wrap" id="g-' + g.id + '" data-sec="' + g.id + '">';
     skeleton += '<div class="sec-head"><h2>' + g.label + "<em>" + g.en + "</em></h2>";
@@ -721,7 +722,7 @@
     openOnly.focus();
     render();
   };
-  busSelect.onchange = openOnly.onchange = render;
+  busSelect.onchange = openOnly.onchange = () => render();
   document.getElementById("share").onclick = async function(){
     const url = new URL(location.href);
     url.search = "";
@@ -735,11 +736,11 @@
       setTimeout(()=>this.textContent="复制查询链接",1600);
     }catch{ prompt("复制查询链接",url.href); }
   };
-  var SECTION = {};
+  const SECTION = {};
   DATA.forEach(function(g){ SECTION[g.id] = g; });
 
   function renderList(g){
-    var ul = document.querySelector('[data-rows="' + g.id + '"]');
+    const ul = document.querySelector('[data-rows="' + g.id + '"]');
     if(ul.dataset.campus !== state.campus){
       ul.dataset.campus = state.campus;
       ul.items = g.items.filter(it => state.campus==="all" || it.campus===state.campus);
@@ -776,13 +777,13 @@
   }
 
   function rowHTML(it){
-      var html = "";
+      let html = "";
 
-      var lanes = laneOf(it.segs.map(function(sg){
+      const lanes = laneOf(it.segs.map(function(sg){
         return {k:sg[0], s:toMin(sg[1]), e:toMin(sg[2])};
       }));
-      var segs = lanes.list.map(function(o){
-        var cls = lanes.maxLane === 0 ? "l0" : (o.lane === 0 ? "l1" : "l2");
+      const segs = lanes.list.map(function(o){
+        const cls = lanes.maxLane === 0 ? "l0" : (o.lane === 0 ? "l1" : "l2");
         return '<span class="sg ' + cls + '" data-meal="' + o.k + '" style="left:' +
           (o.s / 1440 * 100).toFixed(3) + "%;width:" + ((o.e - o.s) / 1440 * 100).toFixed(3) + '%"></span>';
       }).join("");
@@ -798,15 +799,15 @@
   }
 
   /* ================= 渲染：班车 ================= */
-  function renderBus(){
-    var g = SECTION.bus;
-    var body = document.querySelector("[data-bus-body]");
-    var activeKey = busSelect.value || busKeyOf();
+  function renderBus(now){
+    const g = SECTION.bus;
+    const body = document.querySelector("[data-bus-body]");
+    const activeKey = busSelect.value || busKeyOf(now);
     const cacheKey = activeKey + ":" + state.min + ":" + busSelect.value;
     if(body.dataset.key === cacheKey) return;
     body.dataset.key = cacheKey;
     let departing = false;
-    var html = "", next = null, activeDay = null;
+    let html = "", next = null, activeDay = null;
 
     g.days.forEach(function(d){
       if(d.key === activeKey) activeDay = d;
@@ -814,10 +815,10 @@
 
     if(activeDay){
       /* 同一时刻可能东西向各有车，合并成一条，方向都记下来 */
-      var pool = {};
+      const pool = {};
       activeDay.rows.forEach(function(r){
         r.times.forEach(function(t){
-          var m = toMin(t);
+          const m = toMin(t);
           if(m === state.min) departing = true;
           if(m <= state.min) return;
           if(!pool[m]) pool[m] = {m:m, dirs:[], n:0};
@@ -831,14 +832,14 @@
     }
 
     g.days.forEach(function(d){
-      var isActive = d.key === activeKey;
-      var rowsHtml = "";
+      const isActive = d.key === activeKey;
+      let rowsHtml = "";
       d.rows.forEach(function(r){
-        var off = r.times.length === 0;
-        var times = off
+        const off = r.times.length === 0;
+        const times = off
           ? '<em class="offnote">此时段不设班次</em>'
           : r.times.map(function(t){
-              var cls = "";
+              let cls = "";
               if(isActive && toMin(t) === state.min) cls = "next departing";
               if(isActive && toMin(t) < state.min) cls = "past";
               if(isActive && next && toMin(t) === next.m) cls = "next";
@@ -858,9 +859,9 @@
 
     body.innerHTML = html;
 
-    var meta = document.querySelector("[data-bus-meta]");
+    const meta = document.querySelector("[data-bus-meta]");
     if(meta){
-      var keyName = (busSelect.value ? "手选" : "按星期推算 · ") + activeDay.name + "表";
+      let keyName = (busSelect.value ? "手选" : "按星期推算 · ") + activeDay.name + "表";
       if(departing) keyName += " · " + fmt(state.min) + " 发车";
       meta.innerHTML = "<span>" + keyName + "</span><span>" +
         (next
@@ -870,48 +871,43 @@
   }
 
   /* ================= 渲染：时间指针 ================= */
-  function renderMarker(){
-    var rail = document.getElementById("rail");
+  function renderMarker(now){
+    const rail = document.getElementById("rail");
     document.getElementById("knob").style.left = (state.min / 1440 * 100) + "%";
     rail.setAttribute("aria-valuenow", Math.round(state.min));
     rail.setAttribute("aria-valuetext", fmt(state.min));
 
     document.getElementById("tVal").textContent = fmt(state.min);
-    var ti = document.getElementById("tInput");
+    const ti = document.getElementById("tInput");
     if(document.activeElement !== ti) ti.value = fmt(state.min);
     document.getElementById("nowBtn").setAttribute("aria-pressed", state.followNow ? "true" : "false");
 
-    var nm = document.getElementById("nowMark");
+    const nm = document.getElementById("nowMark");
     nm.hidden = false;
-    nm.style.left = (nowMin() / 1440 * 100) + "%";
+    nm.style.left = (nowMin(now) / 1440 * 100) + "%";
   }
 
   /* ================= 渲染：总调度 ================= */
-  var navEl = document.getElementById("nav");
-  var navLinks = [].slice.call(navEl.querySelectorAll("a"));
+  const navEl = document.getElementById("nav");
+  const navLinks = Array.from(navEl.querySelectorAll("a"));
 
-  function render(){
+  function render(now = beijingNow()){
     showAll.hidden = !openOnly.checked;
     let open=0, shown=0;
     listsEl.style.setProperty("--minute",state.min/14.4+"%");
     for(const g of DATA){
       if(g.type==="bus") continue;
       const counts=renderList(g);
+      document.getElementById("g-" + g.id).hidden = counts.shown === 0;
       open+=counts.open;
       shown+=counts.shown;
     }
     document.getElementById("count").textContent = open + " / " + shown + " 开放";
-    renderBus();
-    renderMarker();
-
-    DATA.forEach(function(g){
-      if(g.type === "bus") return;
-      var sec = document.getElementById("g-" + g.id);
-      sec.hidden = document.querySelectorAll('[data-rows="' + g.id + '"] .row').length === 0;
-    });
+    renderBus(now);
+    renderMarker(now);
 
     navLinks.forEach(function(a){
-      var sec = document.getElementById("g-" + a.getAttribute("data-sec"));
+      const sec = document.getElementById("g-" + a.getAttribute("data-sec"));
       a.setAttribute("data-off", sec && sec.hidden ? "true" : "false");
     });
 
@@ -925,10 +921,10 @@
     render();
   }
 
-  var tInput = document.getElementById("tInput");
+  const tInput = document.getElementById("tInput");
   document.getElementById("tslot").addEventListener("click", function(){
     if(tInput.showPicker){
-      try { tInput.showPicker(); } catch(err){ tInput.focus(); }
+      try { tInput.showPicker(); } catch{ tInput.focus(); }
     } else {
       tInput.focus();
     }
@@ -945,20 +941,20 @@
   });
 
   /* 滑轨：点击 / 拖动改时间 */
-  var rail = document.getElementById("rail");
-  var dragging = false;
+  const rail = document.getElementById("rail");
+  let dragging = false;
   let dragFrame = 0;
 
   function minFromEvent(e){
-    var r = rail.getBoundingClientRect();
-    var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-    var p = Math.max(0, Math.min(1, x / r.width));
+    const r = rail.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const p = Math.max(0, Math.min(1, x / r.width));
     return Math.round(p * 1439 / 5) * 5;
   }
   rail.addEventListener("pointerdown", function(e){
     dragging = true;
     setMin(minFromEvent(e));
-    try { rail.setPointerCapture(e.pointerId); } catch(err){}
+    try { rail.setPointerCapture(e.pointerId); } catch{}
   });
   rail.addEventListener("pointermove", function(e){
     if(!dragging) return;
@@ -975,7 +971,7 @@
   window.addEventListener("pointercancel", function(){ dragging = false; });
 
   rail.addEventListener("keydown", function(e){
-    var step = e.shiftKey ? 60 : 5, k = e.key;
+    const step = e.shiftKey ? 60 : 5, k = e.key;
     if(k === "ArrowRight" || k === "ArrowUp"){ setMin(state.min + step); e.preventDefault(); }
     else if(k === "ArrowLeft" || k === "ArrowDown"){ setMin(state.min - step); e.preventDefault(); }
     else if(k === "Home"){ setMin(0); e.preventDefault(); }
@@ -990,7 +986,7 @@
         x.setAttribute("aria-pressed", x === b ? "true" : "false");
       });
       if(state.campus !== "all"){
-        var tab = document.querySelector('[data-map="' + state.campus + '"]');
+        const tab = document.querySelector('[data-map="' + state.campus + '"]');
         if(tab) tab.click();
       }
       render();
@@ -1001,7 +997,7 @@
   /* 地图切换 */
   document.querySelectorAll(".maptabs button").forEach(function(b){
     b.addEventListener("click", function(){
-      var c = b.getAttribute("data-map");
+      const c = b.getAttribute("data-map");
       document.querySelectorAll(".maptabs button").forEach(function(x){
         x.setAttribute("aria-pressed", x === b ? "true" : "false");
       });
@@ -1012,15 +1008,15 @@
   });
 
   /* ================= 导航：滚动同步 ================= */
-  var dockEl = document.querySelector(".dock");
-  var suppressUntil = 0;
+  const dockEl = document.querySelector(".dock");
+  let suppressUntil = 0;
 
   function setActive(id){
     navLinks.forEach(function(a){
-      var on = a.getAttribute("data-sec") === id;
+      const on = a.getAttribute("data-sec") === id;
       a.setAttribute("aria-current", on ? "true" : "false");
       if(on){
-        var left = a.offsetLeft, w = a.offsetWidth;
+        const left = a.offsetLeft, w = a.offsetWidth;
         if(left < navEl.scrollLeft + 6 || left + w > navEl.scrollLeft + navEl.clientWidth - 6){
           if(navEl.scrollTo) navEl.scrollTo({left: Math.max(0, left - 20), behavior: "smooth"});
           else navEl.scrollLeft = Math.max(0, left - 20);
@@ -1031,10 +1027,10 @@
 
   function spy(){
     if(Date.now() < suppressUntil) return;
-    var secs = [].slice.call(document.querySelectorAll("section[data-sec]")).filter(function(s){ return !s.hidden; });
+    const secs = Array.from(document.querySelectorAll("section[data-sec]")).filter(function(s){ return !s.hidden; });
     if(!secs.length) return;
-    var line = (dockEl.offsetHeight || 84) + Math.min(150, window.innerHeight * 0.28);
-    var cur = secs[0].getAttribute("data-sec");
+    const line = (dockEl.offsetHeight || 84) + Math.min(150, window.innerHeight * 0.28);
+    let cur = secs[0].getAttribute("data-sec");
     secs.forEach(function(s){
       if(s.getBoundingClientRect().top <= line) cur = s.getAttribute("data-sec");
     });
@@ -1048,9 +1044,9 @@
     document.documentElement.style.setProperty("--dockH", (dockEl.offsetHeight || 84) + "px");
   }
 
-  var spyTick = 0;
+  let spyTick = 0;
   window.addEventListener("scroll", function(){
-    var t = Date.now();
+    const t = Date.now();
     if(t - spyTick < 60) return;
     spyTick = t;
     spy();
@@ -1066,26 +1062,26 @@
 
   /* ================= 日期戳 ================= */
   function tickClock(){
-    var d = beijingNow();
+    const d = beijingNow();
     document.getElementById("stamp").textContent =
       (d.getUTCMonth() + 1) + " 月 " + d.getUTCDate() + " 日 " + DAYS[d.getUTCDay()];
     if(state.followNow){
-      state.min = nowMin();
+      state.min = nowMin(d);
     }
-    render();
+    render(d);
   }
 
   /* ================= 外部直达：#g-food / #g-bath / #g-class / #g-bus / #g-map ================= */
   function jumpToHash(){
-    var id = (location.hash || "").replace("#", "");
+    const id = (location.hash || "").replace("#", "");
     if(!id) return;
-    var sec = document.getElementById(id);
+    const sec = document.getElementById(id);
     if(!sec || sec.hidden) return;
-    var dock = document.querySelector(".dock");
-    var off = dock ? dock.getBoundingClientRect().height : 0;
+    const dock = document.querySelector(".dock");
+    const off = dock ? dock.getBoundingClientRect().height : 0;
     suppressUntil = Date.now() + 900;
     setActive(sec.getAttribute("data-sec"));
-    var root = document.documentElement, prev = root.style.scrollBehavior;
+    const root = document.documentElement, prev = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
     window.scrollTo(0, Math.max(0, sec.getBoundingClientRect().top + window.scrollY - off - 6));
     root.style.scrollBehavior = prev;
